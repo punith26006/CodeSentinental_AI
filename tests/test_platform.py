@@ -395,6 +395,53 @@ def test_usage_reservations_and_fencing(platform):
         runtime.usage.reserve(claim, 200)
 
 
+def test_gemini_eval_harness_processes_only_the_selected_fixture(
+    platform, tmp_path, monkeypatch
+):
+    from app.review.providers import Usage
+    from eval.run_live_eval import run_sample
+    from scripts.fixtures import cases
+
+    runtime, _, _, _, _ = platform
+
+    class MockGemini:
+        name = "gemini/synthetic-test"
+
+        def __init__(self, settings, repo, claim, ledger):
+            assert settings.live_model and repo.allow_live_model
+            self.claim = claim
+            self.ledger = ledger
+
+        def decide(self, request):
+            reservation = self.ledger.reserve(self.claim, 100)
+            self.ledger.reconcile(self.claim.scope, reservation, 12)
+            usage = Usage(reserved=100, total=12)
+            if request.step == 0:
+                assert request.path == "examples/build_flags.py"
+                return Decision("inspect_diff", {"path": request.path}, usage)
+            return Decision("submit_findings", {"findings": []}, usage)
+
+        def close(self):
+            pass
+
+    monkeypatch.setattr("app.worker.GeminiProvider", MockGemini)
+    sample = next(item for item in cases() if item["id"] == "clean_build")
+    checkout = tmp_path / "one-held-out-case"
+    result = run_sample(
+        sample,
+        checkout,
+        database_url=runtime.settings.database_url,
+        model="synthetic-test",
+        key="fixture-key",
+        authorization="fixture-evidence",
+    )
+    assert list((checkout / "examples").iterdir()) == [checkout / sample["path"]]
+    assert result["state"] == "succeeded"
+    assert result["combined_score"]["false_positives"] == 0
+    assert result["read_tools_selected"] == ["inspect_diff"]
+    assert result["reservations"] == [{"reserved_tokens": 100, "actual_tokens": 12}] * 2
+
+
 def test_inline_payload_escapes_html_and_mentions():
     item = {
         "category": "bug",

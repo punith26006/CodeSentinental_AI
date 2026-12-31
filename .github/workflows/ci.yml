@@ -46,6 +46,11 @@ jobs:
       - run: uv run --locked python -m scripts.bootstrap
       - run: docker compose --env-file .local/compose.env config --quiet
       - run: docker compose --env-file .local/compose.env up --build --wait
-      - run: uv run --locked python -m scripts.smoke
+        env:
+          RELEASE_SOURCE_SHA: ${{ github.sha }}
+      - name: Smoke the reviewed source image
+        run: |
+          uv run --locked python -m scripts.smoke --output .local/ci-smoke.json
+          uv run --locked python -c 'import json, os; from pathlib import Path; assert json.loads(Path(".local/ci-smoke.json").read_text())["source_revision"] == os.environ["GITHUB_SHA"]'
       - if: always()
         run: docker compose --env-file .local/compose.env stop

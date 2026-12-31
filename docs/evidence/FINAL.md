@@ -14,7 +14,7 @@
 | Inline posting | Dry-run verified |
 | Cloud | Blocked. No public HTTPS URL was observed |
 | Billing | No live-provider requests or external account usage observed. Actual billed usage unavailable |
-| Hosted CI | Workflow configured. Local equivalent ran using the same dependency lock and PostgreSQL image |
+| Hosted CI | Passed on the published CI fix. [Run for c05f398](https://github.com/punith26006/CodeSentinental_AI/actions/runs/52936837469) |
 
 ## Verified runs
 
@@ -22,6 +22,7 @@
 | --- | --- |
 | Ruff lint and format checks | Passed |
 | `python -B -m pytest -q` | 16 passed and 9 subtests passed with PostgreSQL integration and optional adapter dependencies |
+| Follow-up local test suite | 21 passed and 9 subtests passed, including the original-fixture Gemini harness with a mocked provider and production smoke origin checks |
 | `python -B -m alembic upgrade head` | Schema revision `0001_initial` on PostgreSQL 17.8 and pgvector 0.8.1 |
 | Upgrade, downgrade, and re-upgrade | Passed in a separate empty disposable database. Final revision `0001_initial` |
 | Docker Compose config, build, and `up --wait` | Passed. API and worker share the same image, run as UID 10001, and have read-only roots. Only API is published on 127.0.0.1:18765 |
@@ -53,9 +54,9 @@ On the eight-case holdout, the offline review had four true positives, zero fals
 | Priority | Verified | Open |
 | --- | --- | --- |
 | P0 | 37 of 38 | D06 partial. Local inline preview and stale metadata rejection passed. Remote publication and ambiguous-write reconciliation are outside the dry-run implementation |
-| P1 | 1 of 12 | Genuine embeddings R05 passed. The remaining gates lack live-provider, GitHub installation, cloud account, registry or hosted CI evidence. O05 has a synthetic plan only |
+| P1 | 2 of 12 | Genuine embeddings R05 and hosted CI O04 passed. Cloud storage and Terraform stay partial. The remaining gates need live-provider, GitHub installation, or cloud account evidence |
 | P2 | 0 of 1 | Editable dashboard deferred |
 
 Tests cover the main boundaries for scope, queue races, model usage, secrets, and grounding. [Threat model](../threat-model.md) records the residual risks. [Cost and authorization](COST_AND_AUTHORIZATION.md) records the external blockers. [Rollback](../rollback.md) separates tested worker and schema recovery from the documented production rollback.
 
-The local change set includes the application, versioned migration, runtime dependency lock, container and workflow files, original benchmark and smoke scripts, evaluation artifacts, and project documentation.
+The [complete acceptance audit](ACCEPTANCE_AUDIT.md) maps each of the 51 gates to evidence or an open prerequisite. The [live readiness record](LIVE_READINESS.md) documents the corrected CI run and the remaining account and deployment gates.

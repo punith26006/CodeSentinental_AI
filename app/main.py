@@ -2,6 +2,8 @@
 
 import asyncio
 import hmac
+import os
+import re
 from threading import Lock
 from time import monotonic
 from typing import Annotated
@@ -141,7 +143,11 @@ def create_app(runtime: Runtime | None = None):
     @app.get("/health/ready")
     def ready():
         runtime.db.ready()
-        return {"status": "ready", "embedding_profile": runtime.index.profile}
+        result = {"status": "ready", "embedding_profile": runtime.index.profile}
+        revision = os.getenv("CODESENTINEL_SOURCE_REVISION", "")
+        if re.fullmatch(r"[a-f0-9]{40}", revision):
+            result["source_revision"] = revision
+        return result
 
     @app.post("/v1/repositories/{repository_id}/index", status_code=202)
     def submit_index(

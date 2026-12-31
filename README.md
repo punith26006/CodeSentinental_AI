@@ -34,5 +34,5 @@ To inspect a single authorized local commit without a database, use `python -m a
 ## Reference
 
 - [Architecture](docs/architecture.md) and [API](docs/api.md)
-- [Threat model](docs/threat-model.md) and [release evidence](docs/evidence/FINAL.md)
+- [Threat model](docs/threat-model.md), [release evidence](docs/evidence/FINAL.md), and [acceptance audit](docs/evidence/ACCEPTANCE_AUDIT.md)
 - [Deployment](docs/cloud-deployment.md), [rollback](docs/rollback.md), and [demo walkthrough](docs/demo.md)

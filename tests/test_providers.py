@@ -83,14 +83,17 @@ def test_github_read_only_scoped_token_and_stale_check(tmp_path, monkeypatch):
     assert verbs == ["POST", "GET", "POST", "GET"]
 
 
-def test_gemini_sdk_request_uses_tools_and_reserves_before_call(tmp_path, monkeypatch):
+@pytest.mark.parametrize("model", ["fixture-model", "gemini-3.5-flash-lite"])
+def test_gemini_sdk_request_uses_tools_and_reserves_before_call(
+    tmp_path, monkeypatch, model
+):
     genai = pytest.importorskip("google.genai")
     repo = Repository(id="synthetic", checkout=Path(tmp_path), allow_live_model=True)
     settings = replace(
         config(repo),
         live_model=True,
         live_authorization="synthetic-adapter-fixture",
-        gemini_model="fixture-model",
+        gemini_model=model,
         gemini_key="fixture-key",
     )
     claim = Claim(uuid4(), repo.scope, "review", {}, 1, uuid4())
@@ -111,9 +114,13 @@ def test_gemini_sdk_request_uses_tools_and_reserves_before_call(tmp_path, monkey
         unavailable = False
 
         def generate_content(self, *, model, contents, config):
-            assert model == "fixture-model" and json.loads(contents)["step"] == 0
+            assert model == settings.gemini_model and json.loads(contents)["step"] == 0
             assert config.automatic_function_calling.disable is True
             assert config.tool_config.function_calling_config.mode == "ANY"
+            if model.startswith("gemini-3.5-flash-lite"):
+                assert config.thinking_config.thinking_level == "MINIMAL"
+            else:
+                assert config.thinking_config.thinking_budget == 0
             events.append(("call", model))
             if self.unavailable:
                 raise httpx.ReadTimeout("fixture timeout")

@@ -27,5 +27,16 @@ uv run --no-sync python -m eval.run_eval --model-path .models/snapshots/1110a243
 
 Set `CODESENTINEL_TEST_DATABASE_URL` to a migrated isolated PostgreSQL database first. The MiniLM run loads safetensors locally from the pinned Apache-2.0 model snapshot. Only the download step contacts Hugging Face. [Pinned MiniLM snapshot](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/1110a243fdf4706b3f48f1d95db1a4f5529b4d41)
 
+## Gemini held-out evaluation
+
+Verify the selected AI Studio project is on the Free Tier, has quota for the chosen model, and is approved for the original fixture. Install the locked Gemini extra and set `ENABLE_LIVE_LLM=true`, `GEMINI_MODEL=gemini-3.5-flash-lite`, `GEMINI_AUTHORIZATION_ID` to the reviewed record, and `GEMINI_API_KEY` through private environment injection. Use a migrated disposable database in `CODESENTINEL_TEST_DATABASE_URL`.
+
+```text
+uv sync --locked --extra gemini
+uv run --no-sync python -m eval.run_live_eval --case division_zero --output .local/gemini-division-zero.json
+```
+
+Each invocation submits one original held-out case to an isolated worker scope. The job can reserve at most four calls and does not retry automatically in the runner. It writes the truth-labeled scores, provider usage, and tool trace. Record a separate output path for each run. Model-selected read tools require an actual tool choice in that trace. The documented alternate cases are `empty_set` and `clean_build`.
+
 - [Fixture JSON](../eval/results/offline-fixture.json) and [fixture CSV](../eval/results/offline-fixture.csv)
 - [MiniLM JSON](../eval/results/local-minilm.json) and [MiniLM CSV](../eval/results/local-minilm.csv)

@@ -15,6 +15,9 @@ ENV PATH="/app/.venv/bin:${PATH}"
 COPY app ./app
 COPY alembic.ini ./
 COPY migrations ./migrations
+ARG RELEASE_SOURCE_SHA=unversioned
+LABEL org.opencontainers.image.revision="${RELEASE_SOURCE_SHA}"
+ENV CODESENTINEL_SOURCE_REVISION="${RELEASE_SOURCE_SHA}"
 USER 10001:10001
 EXPOSE 8000
 CMD ["uvicorn", "--factory", "app.main:create_app", "--host", "0.0.0.0", "--port", "8000", "--limit-concurrency", "32", "--no-access-log"]

@@ -117,6 +117,11 @@ class GeminiProvider:
             )
         self.name = f"gemini/{settings.gemini_model}"
         self.model = settings.gemini_model
+        model_id = self.model.removeprefix("models/")
+        if model_id.startswith("gemini-3.5-flash-lite"):
+            self.thinking = types.ThinkingConfig(thinking_level="MINIMAL")
+        else:
+            self.thinking = types.ThinkingConfig(thinking_budget=0)
         self.claim = claim
         self.ledger = ledger
         self.types = types
@@ -162,7 +167,7 @@ class GeminiProvider:
                     system_instruction=_INSTRUCTIONS,
                     max_output_tokens=768,
                     temperature=0,
-                    thinking_config=self.types.ThinkingConfig(thinking_budget=0),
+                    thinking_config=self.thinking,
                     automatic_function_calling=self.types.AutomaticFunctionCallingConfig(
                         disable=True
                     ),

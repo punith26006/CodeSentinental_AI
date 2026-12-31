@@ -37,7 +37,7 @@ def cases() -> list[dict]:
     return json.loads(DATASET.read_text(encoding="utf-8"))
 
 
-def seed(path: Path) -> tuple[str, str]:
+def seed(path: Path, examples: list[dict] | None = None) -> tuple[str, str]:
     path.mkdir(parents=True)
     _git(path, "init", "--quiet", "--template=", "--object-format=sha1")
     for key, value in {
@@ -48,7 +48,7 @@ def seed(path: Path) -> tuple[str, str]:
         "core.hooksPath": ".git/unused-fixture-hooks",
     }.items():
         _git(path, "config", key, value)
-    examples = cases()
+    examples = examples if examples is not None else cases()
     for item in examples:
         file = path / item["path"]
         file.parent.mkdir(parents=True, exist_ok=True)

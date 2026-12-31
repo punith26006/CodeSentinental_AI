@@ -2,7 +2,10 @@ name: codesentinel-ai
 
 x-service: &service
   image: codesentinel-ai:local
-  build: .
+  build:
+    context: .
+    args:
+      RELEASE_SOURCE_SHA: ${RELEASE_SOURCE_SHA:-unversioned}
   security_opt: ["no-new-privileges:true"]
   cap_drop: ["ALL"]
   read_only: true
