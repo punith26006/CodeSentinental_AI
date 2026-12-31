@@ -1,0 +1,58 @@
+name: codesentinel-release
+
+x-app: &app
+  image: ${CODESENTINEL_IMAGE:?set the tested image by digest}
+  env_file: ${CODESENTINEL_RUNTIME_ENV:?set the private environment path}
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: ["ALL"]
+  read_only: true
+  tmpfs: ["/tmp:size=64m,mode=1777"]
+  mem_limit: 768m
+  pids_limit: 100
+  logging: {driver: json-file, options: {max-size: "5m", max-file: "3"}}
+
+services:
+  api:
+    <<: *app
+    environment: {CODESENTINEL_ENV: production, ENABLE_LIVE_LLM: "false", GITHUB_POST_ENABLED: "false"}
+    volumes:
+      - "${CODESENTINEL_RUNTIME_CONFIG:?set the private runtime config path}:/config/runtime.json:ro"
+    networks: [app, outbound]
+    restart: unless-stopped
+
+  worker:
+    <<: *app
+    command: ["python", "-m", "app.worker"]
+    environment:
+      CODESENTINEL_ENV: production
+      ENABLE_LIVE_LLM: "false"
+      GITHUB_POST_ENABLED: "false"
+      STORAGE_ROOT: /artifacts
+    volumes:
+      - "${CODESENTINEL_RUNTIME_CONFIG:?set the private runtime config path}:/config/runtime.json:ro"
+      - "${CODESENTINEL_FIXTURE_CHECKOUT:?set the approved fixture checkout path}:/fixture:ro"
+      - artifacts:/artifacts
+    networks: [outbound]
+    restart: unless-stopped
+    stop_grace_period: 120s
+
+  caddy:
+    image: caddy:2.10.2-alpine@sha256:4c6e91c6ed0e2fa03efd5b44747b625fec79bc9cd06ac5235a779726618e530d
+    environment:
+      CODESENTINEL_DOMAIN: ${CODESENTINEL_DOMAIN:?set the authorized HTTPS hostname}
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    networks: [edge, app]
+    restart: unless-stopped
+
+networks:
+  app: {internal: true}
+  outbound: {}
+  edge: {}
+volumes:
+  artifacts: {}
+  caddy-data: {}
+  caddy-config: {}

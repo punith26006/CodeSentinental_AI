@@ -1,0 +1,12 @@
+.git
+.venv
+.local
+.models
+.pytest_cache
+.ruff_cache
+**/__pycache__
+.env
+.env.*
+*.pem
+*.tfstate*
+*.tfplan

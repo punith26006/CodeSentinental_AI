@@ -1,0 +1,78 @@
+{
+  "state": "succeeded",
+  "base": "c69b1001aa0b88e0578f564cd9167bd3d946f093",
+  "head": "eeb14990e8400aacf319ca9eba3b0a28bac30b43",
+  "job_id": "483b9ad7-fbff-496c-ad22-0a8442f3fce9",
+  "provider": "offline-fixture",
+  "baseline": {
+    "files": 21,
+    "chunks": 21,
+    "skipped": 0,
+    "existing": false,
+    "elapsed_ms": 8836,
+    "reused_files": 0,
+    "new_embeddings": 21,
+    "reused_embeddings": 0
+  },
+  "indexed": {
+    "files": 21,
+    "chunks": 22,
+    "skipped": 0,
+    "existing": false,
+    "elapsed_ms": 6144,
+    "reused_files": 1,
+    "new_embeddings": 20,
+    "reused_embeddings": 2
+  },
+  "retrieved": [
+    {
+      "path": "examples/orders.py",
+      "start_line": 1,
+      "end_line": 2,
+      "commit": "eeb14990e8400aacf319ca9eba3b0a28bac30b43"
+    },
+    {
+      "path": "examples/averages.py",
+      "start_line": 1,
+      "end_line": 2,
+      "commit": "eeb14990e8400aacf319ca9eba3b0a28bac30b43"
+    },
+    {
+      "path": "examples/samples.py",
+      "start_line": 1,
+      "end_line": 3,
+      "commit": "eeb14990e8400aacf319ca9eba3b0a28bac30b43"
+    }
+  ],
+  "inline_preview_count": 9,
+  "first_finding": {
+    "id": "bf91d6aea8adf995ee6de0fef6e8055680cb10674c30748b2134297938a4cc26",
+    "line": 2,
+    "path": "examples/gate.py",
+    "title": "Runtime validation depends on assert",
+    "source": "static",
+    "category": "security",
+    "severity": "medium",
+    "citations": [
+      {
+        "path": "examples/gate.py",
+        "commit": "eeb14990e8400aacf319ca9eba3b0a28bac30b43",
+        "sha256": "db9daeadd6bb3a693d22d4cbabc05c693b0b8bf20c16b127c1fb8edc9a755be1",
+        "excerpt": "    assert is_authorized(account)",
+        "profile": "parser-1/fixture-hash-v1",
+        "chunk_id": "fa7e418072012a9f43f62999ee403ab680bf6e9d4e434a89c097c5fdd47cbc43",
+        "end_line": 3,
+        "repository": "demo",
+        "start_line": 1
+      }
+    ],
+    "explanation": "Python can omit assertion statements in optimized mode.",
+    "improvement": "Perform the validation in an explicit conditional and reject a failed check."
+  },
+  "duplicates_same_job": true,
+  "signed_fixture_replay_same_job": true,
+  "tampered_signature_status": 403,
+  "unauthorized_status": 401,
+  "invalid_status": 422,
+  "elapsed_ms": 39743
+}

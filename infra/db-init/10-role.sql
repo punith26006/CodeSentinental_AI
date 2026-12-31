@@ -1,0 +1,6 @@
+\getenv app_password APP_DB_PASSWORD
+CREATE ROLE sentinel_api LOGIN PASSWORD :'app_password';
+REVOKE CREATE ON SCHEMA public FROM PUBLIC;
+GRANT USAGE ON SCHEMA public TO sentinel_api;
+ALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA public
+    GRANT SELECT, INSERT, UPDATE ON TABLES TO sentinel_api;

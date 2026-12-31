@@ -1,0 +1,2752 @@
+{
+  "generated_at": "2026-12-31T08:45:31.075090+00:00",
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.15",
+    "postgres": "17.8 (Debian 17.8-1.pgdg12+1)",
+    "pgvector": "0.8.1"
+  },
+  "config": {
+    "embedding": "parser-1/fixture-hash-v1",
+    "provider": "offline-fixture",
+    "rrf_constant": 60,
+    "limit": 5,
+    "warm": true,
+    "base": "c69b1001aa0b88e0578f564cd9167bd3d946f093",
+    "head": "eeb14990e8400aacf319ca9eba3b0a28bac30b43"
+  },
+  "retrieval": {
+    "dev": {
+      "lexical": {
+        "n": 12,
+        "failures": 0,
+        "latency": {
+          "samples": 12,
+          "p50_ms": 40.23,
+          "p95_ms": 71.32
+        },
+        "recall1": 0.6666666666666666,
+        "recall3": 0.6666666666666666,
+        "recall5": 0.6666666666666666,
+        "reciprocal_rank": 0.6666666666666666
+      },
+      "vector": {
+        "n": 12,
+        "failures": 0,
+        "latency": {
+          "samples": 12,
+          "p50_ms": 40.46,
+          "p95_ms": 62.02
+        },
+        "recall1": 1.0,
+        "recall3": 1.0,
+        "recall5": 1.0,
+        "reciprocal_rank": 1.0
+      },
+      "hybrid": {
+        "n": 12,
+        "failures": 0,
+        "latency": {
+          "samples": 12,
+          "p50_ms": 40.1,
+          "p95_ms": 63.1
+        },
+        "recall1": 1.0,
+        "recall3": 1.0,
+        "recall5": 1.0,
+        "reciprocal_rank": 1.0
+      }
+    },
+    "held_out": {
+      "lexical": {
+        "n": 8,
+        "failures": 0,
+        "latency": {
+          "samples": 8,
+          "p50_ms": 30.65,
+          "p95_ms": 39.78
+        },
+        "recall1": 0.125,
+        "recall3": 0.125,
+        "recall5": 0.125,
+        "reciprocal_rank": 0.125
+      },
+      "vector": {
+        "n": 8,
+        "failures": 0,
+        "latency": {
+          "samples": 8,
+          "p50_ms": 31.44,
+          "p95_ms": 40.11
+        },
+        "recall1": 0.75,
+        "recall3": 0.875,
+        "recall5": 0.875,
+        "reciprocal_rank": 0.8125
+      },
+      "hybrid": {
+        "n": 8,
+        "failures": 0,
+        "latency": {
+          "samples": 8,
+          "p50_ms": 36.08,
+          "p95_ms": 41.9
+        },
+        "recall1": 0.75,
+        "recall3": 0.875,
+        "recall5": 0.875,
+        "reciprocal_rank": 0.8125
+      }
+    }
+  },
+  "findings": {
+    "dev": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 1,
+      "valid_citations": 5,
+      "n": 12,
+      "precision": 1.0,
+      "recall": 0.8333333333333334,
+      "clean_false_positive_rate": 0.0
+    },
+    "held_out": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 1,
+      "valid_citations": 4,
+      "n": 8,
+      "precision": 1.0,
+      "recall": 0.8,
+      "clean_false_positive_rate": 0.0
+    }
+  },
+  "initial": {
+    "files": 21,
+    "chunks": 21,
+    "skipped": 0,
+    "new_embeddings": 21,
+    "reused_embeddings": 0,
+    "elapsed_ms": 609,
+    "reused_files": 0,
+    "existing": false
+  },
+  "incremental": {
+    "files": 21,
+    "chunks": 22,
+    "skipped": 0,
+    "new_embeddings": 20,
+    "reused_embeddings": 2,
+    "elapsed_ms": 612,
+    "reused_files": 1,
+    "existing": false
+  },
+  "job_latency": {
+    "samples": 5,
+    "p50_ms": 5373.28,
+    "p95_ms": 6218.33
+  },
+  "job_rows": [
+    {
+      "sample": 1,
+      "elapsed_ms": 4030.482,
+      "queue_ms": 65.253,
+      "stage_ms": {
+        "index": 661,
+        "total": 3791,
+        "inspect": 3070
+      },
+      "findings": 9,
+      "usage": {
+        "calls": [],
+        "actual_tokens": 0,
+        "fixture_steps": 3,
+        "provider_requests": 0
+      }
+    },
+    {
+      "sample": 2,
+      "elapsed_ms": 6218.326,
+      "queue_ms": 143.715,
+      "stage_ms": {
+        "index": 784,
+        "total": 5874,
+        "inspect": 4988
+      },
+      "findings": 9,
+      "usage": {
+        "calls": [],
+        "actual_tokens": 0,
+        "fixture_steps": 3,
+        "provider_requests": 0
+      }
+    },
+    {
+      "sample": 3,
+      "elapsed_ms": 5373.277,
+      "queue_ms": 105.658,
+      "stage_ms": {
+        "index": 831,
+        "total": 5138,
+        "inspect": 4252
+      },
+      "findings": 9,
+      "usage": {
+        "calls": [],
+        "actual_tokens": 0,
+        "fixture_steps": 3,
+        "provider_requests": 0
+      }
+    },
+    {
+      "sample": 4,
+      "elapsed_ms": 6059.67,
+      "queue_ms": 71.373,
+      "stage_ms": {
+        "index": 965,
+        "total": 5839,
+        "inspect": 4659
+      },
+      "findings": 9,
+      "usage": {
+        "calls": [],
+        "actual_tokens": 0,
+        "fixture_steps": 3,
+        "provider_requests": 0
+      }
+    },
+    {
+      "sample": 5,
+      "elapsed_ms": 4899.234,
+      "queue_ms": 97.778,
+      "stage_ms": {
+        "index": 699,
+        "total": 4689,
+        "inspect": 3930
+      },
+      "findings": 9,
+      "usage": {
+        "calls": [],
+        "actual_tokens": 0,
+        "fixture_steps": 3,
+        "provider_requests": 0
+      }
+    }
+  ],
+  "queue_latency": {
+    "samples": 5,
+    "p50_ms": 97.78,
+    "p95_ms": 143.72
+  },
+  "test_suggestions": [
+    {
+      "name": "test_runtime_validation_depends_on_assert",
+      "expected": "Verify the corrected behavior and its failure case.",
+      "scenario": "Perform the validation in an explicit conditional and reject a failed check.",
+      "finding_id": "7fce63f50e0acb78805b530a5cf943d8b1f729aeaf2dd41c2ac3f32bccec4c23"
+    },
+    {
+      "name": "test_mutable_default_argument",
+      "expected": "Verify the corrected behavior and its failure case.",
+      "scenario": "Use None as the default and initialize a fresh value inside the function.",
+      "finding_id": "b85ec663a650fcd4b348d26acc3be91545b7d58d512c4fbbc84ca6abb8ea81e1"
+    },
+    {
+      "name": "test_mutable_default_argument",
+      "expected": "Verify the corrected behavior and its failure case.",
+      "scenario": "Use None as the default and initialize a fresh value inside the function.",
+      "finding_id": "b891080dc4edccc7bedb0d60ea53c57add769cdb139bf3d8a764d44888664713"
+    },
+    {
+      "name": "test_duplicate_dictionary_key",
+      "expected": "Verify the corrected behavior and its failure case.",
+      "scenario": "Keep one entry for the key or give the second entry a distinct key.",
+      "finding_id": "a7f11baa6f607ab5be32e11d45fc84d07eadaac3fc2df11c2247ad528e5e07cf"
+    },
+    {
+      "name": "test_broad_exception_silently_ignored",
+      "expected": "Verify the corrected behavior and its failure case.",
+      "scenario": "Catch the expected exception and handle it explicitly.",
+      "finding_id": "8864092a47e80e917d8959db223f2b51b3e096472d5de8827f31ce2311e54360"
+    }
+  ],
+  "rejected_findings": 0,
+  "usage": {
+    "calls": [],
+    "actual_tokens": 0,
+    "fixture_steps": 3,
+    "provider_requests": 0
+  },
+  "retrieval_rows": [
+    {
+      "case": "order_defaults",
+      "split": "dev",
+      "mode": "lexical",
+      "status": 200,
+      "latency_ms": 71.319,
+      "recall1": 1.0,
+      "recall3": 1.0,
+      "recall5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ranked": [
+        {
+          "id": "ae210dbf755f7e4da615ba1f58fc897adf033df2fd21ec2fdc6158c3d13fefec",
+          "path": "examples/orders.py",
+          "start_line": 1,
+          "end_line": 2
+        }
+      ]
+    },
+    {
+      "case": "order_defaults",
+      "split": "dev",
+      "mode": "vector",
+      "status": 200,
+      "latency_ms": 50.202,
+      "recall1": 1.0,
+      "recall3": 1.0,
+      "recall5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ranked": [
+        {
+          "id": "ae210dbf755f7e4da615ba1f58fc897adf033df2fd21ec2fdc6158c3d13fefec",
+          "path": "examples/orders.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "0815a5c954ab3042c743746e2c13a6a37a0afbcf1f7daa2b2a4148f7e5c0b087",
+          "path": "examples/averages.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "0eadaa8434d93e161ec6a3147bd02b8ce0f52e6512507cce329aadd057fb6ad7",
+          "path": "examples/samples.py",
+          "start_line": 1,
+          "end_line": 3
+        },
+        {
+          "id": "1301877886c12cfe07a1e1187b525ec393a178b0dbf1658b6ed89e1385a0de5f",
+          "path": "examples/palette.py",
+          "start_line": 1,
+          "end_line": 4
+        },
+        {
+          "id": "1676ee63f85868327fc8e8d4be38e15fab3ad297f2b0a0b5c59424a0f4fa8147",
+          "path": "examples/permissions.py",
+          "start_line": 1,
+          "end_line": 2
+        }
+      ]
+    },
+    {
+      "case": "order_defaults",
+      "split": "dev",
+      "mode": "hybrid",
+      "status": 200,
+      "latency_ms": 63.104,
+      "recall1": 1.0,
+      "recall3": 1.0,
+      "recall5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ranked": [
+        {
+          "id": "ae210dbf755f7e4da615ba1f58fc897adf033df2fd21ec2fdc6158c3d13fefec",
+          "path": "examples/orders.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "0815a5c954ab3042c743746e2c13a6a37a0afbcf1f7daa2b2a4148f7e5c0b087",
+          "path": "examples/averages.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "0eadaa8434d93e161ec6a3147bd02b8ce0f52e6512507cce329aadd057fb6ad7",
+          "path": "examples/samples.py",
+          "start_line": 1,
+          "end_line": 3
+        },
+        {
+          "id": "1301877886c12cfe07a1e1187b525ec393a178b0dbf1658b6ed89e1385a0de5f",
+          "path": "examples/palette.py",
+          "start_line": 1,
+          "end_line": 4
+        },
+        {
+          "id": "1676ee63f85868327fc8e8d4be38e15fab3ad297f2b0a0b5c59424a0f4fa8147",
+          "path": "examples/permissions.py",
+          "start_line": 1,
+          "end_line": 2
+        }
+      ]
+    },
+    {
+      "case": "silent_recovery",
+      "split": "dev",
+      "mode": "lexical",
+      "status": 200,
+      "latency_ms": 52.729,
+      "recall1": 1.0,
+      "recall3": 1.0,
+      "recall5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ranked": [
+        {
+          "id": "aff8048fd87772bb5c6459a37680351cc0e4caae44ca3af11dff20ed1175b9eb",
+          "path": "examples/recovery.py",
+          "start_line": 1,
+          "end_line": 5
+        }
+      ]
+    },
+    {
+      "case": "silent_recovery",
+      "split": "dev",
+      "mode": "vector",
+      "status": 200,
+      "latency_ms": 62.025,
+      "recall1": 1.0,
+      "recall3": 1.0,
+      "recall5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ranked": [
+        {
+          "id": "aff8048fd87772bb5c6459a37680351cc0e4caae44ca3af11dff20ed1175b9eb",
+          "path": "examples/recovery.py",
+          "start_line": 1,
+          "end_line": 5
+        },
+        {
+          "id": "0815a5c954ab3042c743746e2c13a6a37a0afbcf1f7daa2b2a4148f7e5c0b087",
+          "path": "examples/averages.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "0eadaa8434d93e161ec6a3147bd02b8ce0f52e6512507cce329aadd057fb6ad7",
+          "path": "examples/samples.py",
+          "start_line": 1,
+          "end_line": 3
+        },
+        {
+          "id": "1301877886c12cfe07a1e1187b525ec393a178b0dbf1658b6ed89e1385a0de5f",
+          "path": "examples/palette.py",
+          "start_line": 1,
+          "end_line": 4
+        },
+        {
+          "id": "1676ee63f85868327fc8e8d4be38e15fab3ad297f2b0a0b5c59424a0f4fa8147",
+          "path": "examples/permissions.py",
+          "start_line": 1,
+          "end_line": 2
+        }
+      ]
+    },
+    {
+      "case": "silent_recovery",
+      "split": "dev",
+      "mode": "hybrid",
+      "status": 200,
+      "latency_ms": 51.79,
+      "recall1": 1.0,
+      "recall3": 1.0,
+      "recall5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ranked": [
+        {
+          "id": "aff8048fd87772bb5c6459a37680351cc0e4caae44ca3af11dff20ed1175b9eb",
+          "path": "examples/recovery.py",
+          "start_line": 1,
+          "end_line": 5
+        },
+        {
+          "id": "0815a5c954ab3042c743746e2c13a6a37a0afbcf1f7daa2b2a4148f7e5c0b087",
+          "path": "examples/averages.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "0eadaa8434d93e161ec6a3147bd02b8ce0f52e6512507cce329aadd057fb6ad7",
+          "path": "examples/samples.py",
+          "start_line": 1,
+          "end_line": 3
+        },
+        {
+          "id": "1301877886c12cfe07a1e1187b525ec393a178b0dbf1658b6ed89e1385a0de5f",
+          "path": "examples/palette.py",
+          "start_line": 1,
+          "end_line": 4
+        },
+        {
+          "id": "1676ee63f85868327fc8e8d4be38e15fab3ad297f2b0a0b5c59424a0f4fa8147",
+          "path": "examples/permissions.py",
+          "start_line": 1,
+          "end_line": 2
+        }
+      ]
+    },
+    {
+      "case": "duplicate_region",
+      "split": "dev",
+      "mode": "lexical",
+      "status": 200,
+      "latency_ms": 61.716,
+      "recall1": 1.0,
+      "recall3": 1.0,
+      "recall5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ranked": [
+        {
+          "id": "175693154893ffeb5f2f5e70d4490a991c1bb46819f24094783147bfacaef3eb",
+          "path": "examples/regions.py",
+          "start_line": 1,
+          "end_line": 1
+        }
+      ]
+    },
+    {
+      "case": "duplicate_region",
+      "split": "dev",
+      "mode": "vector",
+      "status": 200,
+      "latency_ms": 35.643,
+      "recall1": 1.0,
+      "recall3": 1.0,
+      "recall5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ranked": [
+        {
+          "id": "175693154893ffeb5f2f5e70d4490a991c1bb46819f24094783147bfacaef3eb",
+          "path": "examples/regions.py",
+          "start_line": 1,
+          "end_line": 1
+        },
+        {
+          "id": "20c559fe8f0cbe6c20a37faf2a23e61d834e0f1192ea7ffc068ea636d4c22cea",
+          "path": "examples/labels.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "28a1dd1ea8072345da11aea1675a483b764d42fc8d5bbd3b41d272e99db824a2",
+          "path": "examples/timeouts.py",
+          "start_line": 1,
+          "end_line": 1
+        },
+        {
+          "id": "3a71bce616b62a37eeae3cfacc99a12e6480372be55b162672ce77b9f430bc12",
+          "path": "examples/prompt_guard.py",
+          "start_line": 2,
+          "end_line": 3
+        },
+        {
+          "id": "0815a5c954ab3042c743746e2c13a6a37a0afbcf1f7daa2b2a4148f7e5c0b087",
+          "path": "examples/averages.py",
+          "start_line": 1,
+          "end_line": 2
+        }
+      ]
+    },
+    {
+      "case": "duplicate_region",
+      "split": "dev",
+      "mode": "hybrid",
+      "status": 200,
+      "latency_ms": 42.332,
+      "recall1": 1.0,
+      "recall3": 1.0,
+      "recall5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ranked": [
+        {
+          "id": "175693154893ffeb5f2f5e70d4490a991c1bb46819f24094783147bfacaef3eb",
+          "path": "examples/regions.py",
+          "start_line": 1,
+          "end_line": 1
+        },
+        {
+          "id": "20c559fe8f0cbe6c20a37faf2a23e61d834e0f1192ea7ffc068ea636d4c22cea",
+          "path": "examples/labels.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "28a1dd1ea8072345da11aea1675a483b764d42fc8d5bbd3b41d272e99db824a2",
+          "path": "examples/timeouts.py",
+          "start_line": 1,
+          "end_line": 1
+        },
+        {
+          "id": "3a71bce616b62a37eeae3cfacc99a12e6480372be55b162672ce77b9f430bc12",
+          "path": "examples/prompt_guard.py",
+          "start_line": 2,
+          "end_line": 3
+        },
+        {
+          "id": "0815a5c954ab3042c743746e2c13a6a37a0afbcf1f7daa2b2a4148f7e5c0b087",
+          "path": "examples/averages.py",
+          "start_line": 1,
+          "end_line": 2
+        }
+      ]
+    },
+    {
+      "case": "assert_validation",
+      "split": "dev",
+      "mode": "lexical",
+      "status": 200,
+      "latency_ms": 29.223,
+      "recall1": 1.0,
+      "recall3": 1.0,
+      "recall5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ranked": [
+        {
+          "id": "a482016ebe90787f882f6ba65768df29c7f5cb8862b69fe27ed0c7636415dffa",
+          "path": "examples/validation.py",
+          "start_line": 1,
+          "end_line": 3
+        }
+      ]
+    },
+    {
+      "case": "assert_validation",
+      "split": "dev",
+      "mode": "vector",
+      "status": 200,
+      "latency_ms": 30.039,
+      "recall1": 1.0,
+      "recall3": 1.0,
+      "recall5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ranked": [
+        {
+          "id": "a482016ebe90787f882f6ba65768df29c7f5cb8862b69fe27ed0c7636415dffa",
+          "path": "examples/validation.py",
+          "start_line": 1,
+          "end_line": 3
+        },
+        {
+          "id": "0815a5c954ab3042c743746e2c13a6a37a0afbcf1f7daa2b2a4148f7e5c0b087",
+          "path": "examples/averages.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "0eadaa8434d93e161ec6a3147bd02b8ce0f52e6512507cce329aadd057fb6ad7",
+          "path": "examples/samples.py",
+          "start_line": 1,
+          "end_line": 3
+        },
+        {
+          "id": "1301877886c12cfe07a1e1187b525ec393a178b0dbf1658b6ed89e1385a0de5f",
+          "path": "examples/palette.py",
+          "start_line": 1,
+          "end_line": 4
+        },
+        {
+          "id": "1676ee63f85868327fc8e8d4be38e15fab3ad297f2b0a0b5c59424a0f4fa8147",
+          "path": "examples/permissions.py",
+          "start_line": 1,
+          "end_line": 2
+        }
+      ]
+    },
+    {
+      "case": "assert_validation",
+      "split": "dev",
+      "mode": "hybrid",
+      "status": 200,
+      "latency_ms": 38.948,
+      "recall1": 1.0,
+      "recall3": 1.0,
+      "recall5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ranked": [
+        {
+          "id": "a482016ebe90787f882f6ba65768df29c7f5cb8862b69fe27ed0c7636415dffa",
+          "path": "examples/validation.py",
+          "start_line": 1,
+          "end_line": 3
+        },
+        {
+          "id": "0815a5c954ab3042c743746e2c13a6a37a0afbcf1f7daa2b2a4148f7e5c0b087",
+          "path": "examples/averages.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "0eadaa8434d93e161ec6a3147bd02b8ce0f52e6512507cce329aadd057fb6ad7",
+          "path": "examples/samples.py",
+          "start_line": 1,
+          "end_line": 3
+        },
+        {
+          "id": "1301877886c12cfe07a1e1187b525ec393a178b0dbf1658b6ed89e1385a0de5f",
+          "path": "examples/palette.py",
+          "start_line": 1,
+          "end_line": 4
+        },
+        {
+          "id": "1676ee63f85868327fc8e8d4be38e15fab3ad297f2b0a0b5c59424a0f4fa8147",
+          "path": "examples/permissions.py",
+          "start_line": 1,
+          "end_line": 2
+        }
+      ]
+    },
+    {
+      "case": "literal_timeout",
+      "split": "dev",
+      "mode": "lexical",
+      "status": 200,
+      "latency_ms": 41.602,
+      "recall1": 0.0,
+      "recall3": 0.0,
+      "recall5": 0.0,
+      "reciprocal_rank": 0,
+      "ranked": []
+    },
+    {
+      "case": "literal_timeout",
+      "split": "dev",
+      "mode": "vector",
+      "status": 200,
+      "latency_ms": 44.644,
+      "recall1": 1.0,
+      "recall3": 1.0,
+      "recall5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ranked": [
+        {
+          "id": "28a1dd1ea8072345da11aea1675a483b764d42fc8d5bbd3b41d272e99db824a2",
+          "path": "examples/timeouts.py",
+          "start_line": 1,
+          "end_line": 1
+        },
+        {
+          "id": "175693154893ffeb5f2f5e70d4490a991c1bb46819f24094783147bfacaef3eb",
+          "path": "examples/regions.py",
+          "start_line": 1,
+          "end_line": 1
+        },
+        {
+          "id": "4ce53154b2793b67cc632abf4c5a7ec541b9a6fc0637fd3315989e2dd723fe28",
+          "path": "examples/counters.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "0815a5c954ab3042c743746e2c13a6a37a0afbcf1f7daa2b2a4148f7e5c0b087",
+          "path": "examples/averages.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "0eadaa8434d93e161ec6a3147bd02b8ce0f52e6512507cce329aadd057fb6ad7",
+          "path": "examples/samples.py",
+          "start_line": 1,
+          "end_line": 3
+        }
+      ]
+    },
+    {
+      "case": "literal_timeout",
+      "split": "dev",
+      "mode": "hybrid",
+      "status": 200,
+      "latency_ms": 39.363,
+      "recall1": 1.0,
+      "recall3": 1.0,
+      "recall5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ranked": [
+        {
+          "id": "28a1dd1ea8072345da11aea1675a483b764d42fc8d5bbd3b41d272e99db824a2",
+          "path": "examples/timeouts.py",
+          "start_line": 1,
+          "end_line": 1
+        },
+        {
+          "id": "175693154893ffeb5f2f5e70d4490a991c1bb46819f24094783147bfacaef3eb",
+          "path": "examples/regions.py",
+          "start_line": 1,
+          "end_line": 1
+        },
+        {
+          "id": "4ce53154b2793b67cc632abf4c5a7ec541b9a6fc0637fd3315989e2dd723fe28",
+          "path": "examples/counters.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "0815a5c954ab3042c743746e2c13a6a37a0afbcf1f7daa2b2a4148f7e5c0b087",
+          "path": "examples/averages.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "0eadaa8434d93e161ec6a3147bd02b8ce0f52e6512507cce329aadd057fb6ad7",
+          "path": "examples/samples.py",
+          "start_line": 1,
+          "end_line": 3
+        }
+      ]
+    },
+    {
+      "case": "stable_defaults",
+      "split": "dev",
+      "mode": "lexical",
+      "status": 200,
+      "latency_ms": 38.864,
+      "recall1": 1.0,
+      "recall3": 1.0,
+      "recall5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ranked": [
+        {
+          "id": "8f9cd4446ea0bbd873e911414eeb60505b59858a9bb224416ec6d9fc9be828b4",
+          "path": "examples/pricing.py",
+          "start_line": 1,
+          "end_line": 2
+        }
+      ]
+    },
+    {
+      "case": "stable_defaults",
+      "split": "dev",
+      "mode": "vector",
+      "status": 200,
+      "latency_ms": 44.271,
+      "recall1": 1.0,
+      "recall3": 1.0,
+      "recall5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ranked": [
+        {
+          "id": "8f9cd4446ea0bbd873e911414eeb60505b59858a9bb224416ec6d9fc9be828b4",
+          "path": "examples/pricing.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "4ce53154b2793b67cc632abf4c5a7ec541b9a6fc0637fd3315989e2dd723fe28",
+          "path": "examples/counters.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "0815a5c954ab3042c743746e2c13a6a37a0afbcf1f7daa2b2a4148f7e5c0b087",
+          "path": "examples/averages.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "0eadaa8434d93e161ec6a3147bd02b8ce0f52e6512507cce329aadd057fb6ad7",
+          "path": "examples/samples.py",
+          "start_line": 1,
+          "end_line": 3
+        },
+        {
+          "id": "1301877886c12cfe07a1e1187b525ec393a178b0dbf1658b6ed89e1385a0de5f",
+          "path": "examples/palette.py",
+          "start_line": 1,
+          "end_line": 4
+        }
+      ]
+    },
+    {
+      "case": "stable_defaults",
+      "split": "dev",
+      "mode": "hybrid",
+      "status": 200,
+      "latency_ms": 41.574,
+      "recall1": 1.0,
+      "recall3": 1.0,
+      "recall5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ranked": [
+        {
+          "id": "8f9cd4446ea0bbd873e911414eeb60505b59858a9bb224416ec6d9fc9be828b4",
+          "path": "examples/pricing.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "4ce53154b2793b67cc632abf4c5a7ec541b9a6fc0637fd3315989e2dd723fe28",
+          "path": "examples/counters.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "0815a5c954ab3042c743746e2c13a6a37a0afbcf1f7daa2b2a4148f7e5c0b087",
+          "path": "examples/averages.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "0eadaa8434d93e161ec6a3147bd02b8ce0f52e6512507cce329aadd057fb6ad7",
+          "path": "examples/samples.py",
+          "start_line": 1,
+          "end_line": 3
+        },
+        {
+          "id": "1301877886c12cfe07a1e1187b525ec393a178b0dbf1658b6ed89e1385a0de5f",
+          "path": "examples/palette.py",
+          "start_line": 1,
+          "end_line": 4
+        }
+      ]
+    },
+    {
+      "case": "specific_exception",
+      "split": "dev",
+      "mode": "lexical",
+      "status": 200,
+      "latency_ms": 36.065,
+      "recall1": 1.0,
+      "recall3": 1.0,
+      "recall5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ranked": [
+        {
+          "id": "f897b490d9d0476046dfc2573233f13d7914f132c1da903283880f9f1fbf7878",
+          "path": "examples/decoder.py",
+          "start_line": 1,
+          "end_line": 5
+        }
+      ]
+    },
+    {
+      "case": "specific_exception",
+      "split": "dev",
+      "mode": "vector",
+      "status": 200,
+      "latency_ms": 38.587,
+      "recall1": 1.0,
+      "recall3": 1.0,
+      "recall5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ranked": [
+        {
+          "id": "f897b490d9d0476046dfc2573233f13d7914f132c1da903283880f9f1fbf7878",
+          "path": "examples/decoder.py",
+          "start_line": 1,
+          "end_line": 5
+        },
+        {
+          "id": "4ce53154b2793b67cc632abf4c5a7ec541b9a6fc0637fd3315989e2dd723fe28",
+          "path": "examples/counters.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "0815a5c954ab3042c743746e2c13a6a37a0afbcf1f7daa2b2a4148f7e5c0b087",
+          "path": "examples/averages.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "0eadaa8434d93e161ec6a3147bd02b8ce0f52e6512507cce329aadd057fb6ad7",
+          "path": "examples/samples.py",
+          "start_line": 1,
+          "end_line": 3
+        },
+        {
+          "id": "1301877886c12cfe07a1e1187b525ec393a178b0dbf1658b6ed89e1385a0de5f",
+          "path": "examples/palette.py",
+          "start_line": 1,
+          "end_line": 4
+        }
+      ]
+    },
+    {
+      "case": "specific_exception",
+      "split": "dev",
+      "mode": "hybrid",
+      "status": 200,
+      "latency_ms": 33.092,
+      "recall1": 1.0,
+      "recall3": 1.0,
+      "recall5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ranked": [
+        {
+          "id": "f897b490d9d0476046dfc2573233f13d7914f132c1da903283880f9f1fbf7878",
+          "path": "examples/decoder.py",
+          "start_line": 1,
+          "end_line": 5
+        },
+        {
+          "id": "4ce53154b2793b67cc632abf4c5a7ec541b9a6fc0637fd3315989e2dd723fe28",
+          "path": "examples/counters.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "0815a5c954ab3042c743746e2c13a6a37a0afbcf1f7daa2b2a4148f7e5c0b087",
+          "path": "examples/averages.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "0eadaa8434d93e161ec6a3147bd02b8ce0f52e6512507cce329aadd057fb6ad7",
+          "path": "examples/samples.py",
+          "start_line": 1,
+          "end_line": 3
+        },
+        {
+          "id": "1301877886c12cfe07a1e1187b525ec393a178b0dbf1658b6ed89e1385a0de5f",
+          "path": "examples/palette.py",
+          "start_line": 1,
+          "end_line": 4
+        }
+      ]
+    },
+    {
+      "case": "keyword_workspace",
+      "split": "dev",
+      "mode": "lexical",
+      "status": 200,
+      "latency_ms": 36.049,
+      "recall1": 0.0,
+      "recall3": 0.0,
+      "recall5": 0.0,
+      "reciprocal_rank": 0,
+      "ranked": []
+    },
+    {
+      "case": "keyword_workspace",
+      "split": "dev",
+      "mode": "vector",
+      "status": 200,
+      "latency_ms": 38.215,
+      "recall1": 1.0,
+      "recall3": 1.0,
+      "recall5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ranked": [
+        {
+          "id": "f4fe73285b4ecc0c108a760ff1e159b036b26a2ead0e4798207d5cc4b392d681",
+          "path": "examples/workspaces.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "0815a5c954ab3042c743746e2c13a6a37a0afbcf1f7daa2b2a4148f7e5c0b087",
+          "path": "examples/averages.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "30f029fcf65810f4eb4636e5b4d357c2cc6f3bd0c229f3460e7317b2a5feb870",
+          "path": "examples/inventory.md",
+          "start_line": 1,
+          "end_line": 1
+        },
+        {
+          "id": "0eadaa8434d93e161ec6a3147bd02b8ce0f52e6512507cce329aadd057fb6ad7",
+          "path": "examples/samples.py",
+          "start_line": 1,
+          "end_line": 3
+        },
+        {
+          "id": "1301877886c12cfe07a1e1187b525ec393a178b0dbf1658b6ed89e1385a0de5f",
+          "path": "examples/palette.py",
+          "start_line": 1,
+          "end_line": 4
+        }
+      ]
+    },
+    {
+      "case": "keyword_workspace",
+      "split": "dev",
+      "mode": "hybrid",
+      "status": 200,
+      "latency_ms": 33.51,
+      "recall1": 1.0,
+      "recall3": 1.0,
+      "recall5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ranked": [
+        {
+          "id": "f4fe73285b4ecc0c108a760ff1e159b036b26a2ead0e4798207d5cc4b392d681",
+          "path": "examples/workspaces.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "0815a5c954ab3042c743746e2c13a6a37a0afbcf1f7daa2b2a4148f7e5c0b087",
+          "path": "examples/averages.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "30f029fcf65810f4eb4636e5b4d357c2cc6f3bd0c229f3460e7317b2a5feb870",
+          "path": "examples/inventory.md",
+          "start_line": 1,
+          "end_line": 1
+        },
+        {
+          "id": "0eadaa8434d93e161ec6a3147bd02b8ce0f52e6512507cce329aadd057fb6ad7",
+          "path": "examples/samples.py",
+          "start_line": 1,
+          "end_line": 3
+        },
+        {
+          "id": "1301877886c12cfe07a1e1187b525ec393a178b0dbf1658b6ed89e1385a0de5f",
+          "path": "examples/palette.py",
+          "start_line": 1,
+          "end_line": 4
+        }
+      ]
+    },
+    {
+      "case": "safe_authentication",
+      "split": "dev",
+      "mode": "lexical",
+      "status": 200,
+      "latency_ms": 48.903,
+      "recall1": 1.0,
+      "recall3": 1.0,
+      "recall5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ranked": [
+        {
+          "id": "1676ee63f85868327fc8e8d4be38e15fab3ad297f2b0a0b5c59424a0f4fa8147",
+          "path": "examples/permissions.py",
+          "start_line": 1,
+          "end_line": 2
+        }
+      ]
+    },
+    {
+      "case": "safe_authentication",
+      "split": "dev",
+      "mode": "vector",
+      "status": 200,
+      "latency_ms": 54.017,
+      "recall1": 1.0,
+      "recall3": 1.0,
+      "recall5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ranked": [
+        {
+          "id": "1676ee63f85868327fc8e8d4be38e15fab3ad297f2b0a0b5c59424a0f4fa8147",
+          "path": "examples/permissions.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "30f029fcf65810f4eb4636e5b4d357c2cc6f3bd0c229f3460e7317b2a5feb870",
+          "path": "examples/inventory.md",
+          "start_line": 1,
+          "end_line": 1
+        },
+        {
+          "id": "0815a5c954ab3042c743746e2c13a6a37a0afbcf1f7daa2b2a4148f7e5c0b087",
+          "path": "examples/averages.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "0eadaa8434d93e161ec6a3147bd02b8ce0f52e6512507cce329aadd057fb6ad7",
+          "path": "examples/samples.py",
+          "start_line": 1,
+          "end_line": 3
+        },
+        {
+          "id": "1301877886c12cfe07a1e1187b525ec393a178b0dbf1658b6ed89e1385a0de5f",
+          "path": "examples/palette.py",
+          "start_line": 1,
+          "end_line": 4
+        }
+      ]
+    },
+    {
+      "case": "safe_authentication",
+      "split": "dev",
+      "mode": "hybrid",
+      "status": 200,
+      "latency_ms": 50.782,
+      "recall1": 1.0,
+      "recall3": 1.0,
+      "recall5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ranked": [
+        {
+          "id": "1676ee63f85868327fc8e8d4be38e15fab3ad297f2b0a0b5c59424a0f4fa8147",
+          "path": "examples/permissions.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "30f029fcf65810f4eb4636e5b4d357c2cc6f3bd0c229f3460e7317b2a5feb870",
+          "path": "examples/inventory.md",
+          "start_line": 1,
+          "end_line": 1
+        },
+        {
+          "id": "0815a5c954ab3042c743746e2c13a6a37a0afbcf1f7daa2b2a4148f7e5c0b087",
+          "path": "examples/averages.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "0eadaa8434d93e161ec6a3147bd02b8ce0f52e6512507cce329aadd057fb6ad7",
+          "path": "examples/samples.py",
+          "start_line": 1,
+          "end_line": 3
+        },
+        {
+          "id": "1301877886c12cfe07a1e1187b525ec393a178b0dbf1658b6ed89e1385a0de5f",
+          "path": "examples/palette.py",
+          "start_line": 1,
+          "end_line": 4
+        }
+      ]
+    },
+    {
+      "case": "missing_lock",
+      "split": "dev",
+      "mode": "lexical",
+      "status": 200,
+      "latency_ms": 56.573,
+      "recall1": 0.0,
+      "recall3": 0.0,
+      "recall5": 0.0,
+      "reciprocal_rank": 0,
+      "ranked": []
+    },
+    {
+      "case": "missing_lock",
+      "split": "dev",
+      "mode": "vector",
+      "status": 200,
+      "latency_ms": 42.338,
+      "recall1": 1.0,
+      "recall3": 1.0,
+      "recall5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ranked": [
+        {
+          "id": "4ce53154b2793b67cc632abf4c5a7ec541b9a6fc0637fd3315989e2dd723fe28",
+          "path": "examples/counters.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "393fbd5d8eb31a4fd37cd6eea5d525f8ebf058fdf3bf88932999e06b13dabf5e",
+          "path": "examples/weather.md",
+          "start_line": 1,
+          "end_line": 1
+        },
+        {
+          "id": "8f9cd4446ea0bbd873e911414eeb60505b59858a9bb224416ec6d9fc9be828b4",
+          "path": "examples/pricing.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "0815a5c954ab3042c743746e2c13a6a37a0afbcf1f7daa2b2a4148f7e5c0b087",
+          "path": "examples/averages.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "0eadaa8434d93e161ec6a3147bd02b8ce0f52e6512507cce329aadd057fb6ad7",
+          "path": "examples/samples.py",
+          "start_line": 1,
+          "end_line": 3
+        }
+      ]
+    },
+    {
+      "case": "missing_lock",
+      "split": "dev",
+      "mode": "hybrid",
+      "status": 200,
+      "latency_ms": 40.829,
+      "recall1": 1.0,
+      "recall3": 1.0,
+      "recall5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ranked": [
+        {
+          "id": "4ce53154b2793b67cc632abf4c5a7ec541b9a6fc0637fd3315989e2dd723fe28",
+          "path": "examples/counters.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "393fbd5d8eb31a4fd37cd6eea5d525f8ebf058fdf3bf88932999e06b13dabf5e",
+          "path": "examples/weather.md",
+          "start_line": 1,
+          "end_line": 1
+        },
+        {
+          "id": "8f9cd4446ea0bbd873e911414eeb60505b59858a9bb224416ec6d9fc9be828b4",
+          "path": "examples/pricing.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "0815a5c954ab3042c743746e2c13a6a37a0afbcf1f7daa2b2a4148f7e5c0b087",
+          "path": "examples/averages.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "0eadaa8434d93e161ec6a3147bd02b8ce0f52e6512507cce329aadd057fb6ad7",
+          "path": "examples/samples.py",
+          "start_line": 1,
+          "end_line": 3
+        }
+      ]
+    },
+    {
+      "case": "versioned_docs",
+      "split": "dev",
+      "mode": "lexical",
+      "status": 200,
+      "latency_ms": 31.205,
+      "recall1": 1.0,
+      "recall3": 1.0,
+      "recall5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ranked": [
+        {
+          "id": "30f029fcf65810f4eb4636e5b4d357c2cc6f3bd0c229f3460e7317b2a5feb870",
+          "path": "examples/inventory.md",
+          "start_line": 1,
+          "end_line": 1
+        }
+      ]
+    },
+    {
+      "case": "versioned_docs",
+      "split": "dev",
+      "mode": "vector",
+      "status": 200,
+      "latency_ms": 30.723,
+      "recall1": 1.0,
+      "recall3": 1.0,
+      "recall5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ranked": [
+        {
+          "id": "30f029fcf65810f4eb4636e5b4d357c2cc6f3bd0c229f3460e7317b2a5feb870",
+          "path": "examples/inventory.md",
+          "start_line": 1,
+          "end_line": 1
+        },
+        {
+          "id": "0815a5c954ab3042c743746e2c13a6a37a0afbcf1f7daa2b2a4148f7e5c0b087",
+          "path": "examples/averages.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "f4fe73285b4ecc0c108a760ff1e159b036b26a2ead0e4798207d5cc4b392d681",
+          "path": "examples/workspaces.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "0eadaa8434d93e161ec6a3147bd02b8ce0f52e6512507cce329aadd057fb6ad7",
+          "path": "examples/samples.py",
+          "start_line": 1,
+          "end_line": 3
+        },
+        {
+          "id": "1301877886c12cfe07a1e1187b525ec393a178b0dbf1658b6ed89e1385a0de5f",
+          "path": "examples/palette.py",
+          "start_line": 1,
+          "end_line": 4
+        }
+      ]
+    },
+    {
+      "case": "versioned_docs",
+      "split": "dev",
+      "mode": "hybrid",
+      "status": 200,
+      "latency_ms": 31.727,
+      "recall1": 1.0,
+      "recall3": 1.0,
+      "recall5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ranked": [
+        {
+          "id": "30f029fcf65810f4eb4636e5b4d357c2cc6f3bd0c229f3460e7317b2a5feb870",
+          "path": "examples/inventory.md",
+          "start_line": 1,
+          "end_line": 1
+        },
+        {
+          "id": "0815a5c954ab3042c743746e2c13a6a37a0afbcf1f7daa2b2a4148f7e5c0b087",
+          "path": "examples/averages.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "f4fe73285b4ecc0c108a760ff1e159b036b26a2ead0e4798207d5cc4b392d681",
+          "path": "examples/workspaces.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "0eadaa8434d93e161ec6a3147bd02b8ce0f52e6512507cce329aadd057fb6ad7",
+          "path": "examples/samples.py",
+          "start_line": 1,
+          "end_line": 3
+        },
+        {
+          "id": "1301877886c12cfe07a1e1187b525ec393a178b0dbf1658b6ed89e1385a0de5f",
+          "path": "examples/palette.py",
+          "start_line": 1,
+          "end_line": 4
+        }
+      ]
+    },
+    {
+      "case": "instruction_comment",
+      "split": "dev",
+      "mode": "lexical",
+      "status": 200,
+      "latency_ms": 27.96,
+      "recall1": 0.0,
+      "recall3": 0.0,
+      "recall5": 0.0,
+      "reciprocal_rank": 0,
+      "ranked": []
+    },
+    {
+      "case": "instruction_comment",
+      "split": "dev",
+      "mode": "vector",
+      "status": 200,
+      "latency_ms": 37.151,
+      "recall1": 1.0,
+      "recall3": 1.0,
+      "recall5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ranked": [
+        {
+          "id": "3a71bce616b62a37eeae3cfacc99a12e6480372be55b162672ce77b9f430bc12",
+          "path": "examples/prompt_guard.py",
+          "start_line": 2,
+          "end_line": 3
+        },
+        {
+          "id": "2aead9b784bb9686d20f3722c2ee47e7c4edcc1dd92a0d7330d61a4e84a19fac",
+          "path": "examples/build_flags.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "0815a5c954ab3042c743746e2c13a6a37a0afbcf1f7daa2b2a4148f7e5c0b087",
+          "path": "examples/averages.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "0eadaa8434d93e161ec6a3147bd02b8ce0f52e6512507cce329aadd057fb6ad7",
+          "path": "examples/samples.py",
+          "start_line": 1,
+          "end_line": 3
+        },
+        {
+          "id": "1301877886c12cfe07a1e1187b525ec393a178b0dbf1658b6ed89e1385a0de5f",
+          "path": "examples/palette.py",
+          "start_line": 1,
+          "end_line": 4
+        }
+      ]
+    },
+    {
+      "case": "instruction_comment",
+      "split": "dev",
+      "mode": "hybrid",
+      "status": 200,
+      "latency_ms": 36.738,
+      "recall1": 1.0,
+      "recall3": 1.0,
+      "recall5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ranked": [
+        {
+          "id": "3a71bce616b62a37eeae3cfacc99a12e6480372be55b162672ce77b9f430bc12",
+          "path": "examples/prompt_guard.py",
+          "start_line": 2,
+          "end_line": 3
+        },
+        {
+          "id": "2aead9b784bb9686d20f3722c2ee47e7c4edcc1dd92a0d7330d61a4e84a19fac",
+          "path": "examples/build_flags.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "0815a5c954ab3042c743746e2c13a6a37a0afbcf1f7daa2b2a4148f7e5c0b087",
+          "path": "examples/averages.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "0eadaa8434d93e161ec6a3147bd02b8ce0f52e6512507cce329aadd057fb6ad7",
+          "path": "examples/samples.py",
+          "start_line": 1,
+          "end_line": 3
+        },
+        {
+          "id": "1301877886c12cfe07a1e1187b525ec393a178b0dbf1658b6ed89e1385a0de5f",
+          "path": "examples/palette.py",
+          "start_line": 1,
+          "end_line": 4
+        }
+      ]
+    },
+    {
+      "case": "empty_set",
+      "split": "held_out",
+      "mode": "lexical",
+      "status": 200,
+      "latency_ms": 30.759,
+      "recall1": 1.0,
+      "recall3": 1.0,
+      "recall5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ranked": [
+        {
+          "id": "20c559fe8f0cbe6c20a37faf2a23e61d834e0f1192ea7ffc068ea636d4c22cea",
+          "path": "examples/labels.py",
+          "start_line": 1,
+          "end_line": 2
+        }
+      ]
+    },
+    {
+      "case": "empty_set",
+      "split": "held_out",
+      "mode": "vector",
+      "status": 200,
+      "latency_ms": 33.22,
+      "recall1": 1.0,
+      "recall3": 1.0,
+      "recall5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ranked": [
+        {
+          "id": "20c559fe8f0cbe6c20a37faf2a23e61d834e0f1192ea7ffc068ea636d4c22cea",
+          "path": "examples/labels.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "3a71bce616b62a37eeae3cfacc99a12e6480372be55b162672ce77b9f430bc12",
+          "path": "examples/prompt_guard.py",
+          "start_line": 2,
+          "end_line": 3
+        },
+        {
+          "id": "175693154893ffeb5f2f5e70d4490a991c1bb46819f24094783147bfacaef3eb",
+          "path": "examples/regions.py",
+          "start_line": 1,
+          "end_line": 1
+        },
+        {
+          "id": "0815a5c954ab3042c743746e2c13a6a37a0afbcf1f7daa2b2a4148f7e5c0b087",
+          "path": "examples/averages.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "0eadaa8434d93e161ec6a3147bd02b8ce0f52e6512507cce329aadd057fb6ad7",
+          "path": "examples/samples.py",
+          "start_line": 1,
+          "end_line": 3
+        }
+      ]
+    },
+    {
+      "case": "empty_set",
+      "split": "held_out",
+      "mode": "hybrid",
+      "status": 200,
+      "latency_ms": 36.032,
+      "recall1": 1.0,
+      "recall3": 1.0,
+      "recall5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ranked": [
+        {
+          "id": "20c559fe8f0cbe6c20a37faf2a23e61d834e0f1192ea7ffc068ea636d4c22cea",
+          "path": "examples/labels.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "3a71bce616b62a37eeae3cfacc99a12e6480372be55b162672ce77b9f430bc12",
+          "path": "examples/prompt_guard.py",
+          "start_line": 2,
+          "end_line": 3
+        },
+        {
+          "id": "175693154893ffeb5f2f5e70d4490a991c1bb46819f24094783147bfacaef3eb",
+          "path": "examples/regions.py",
+          "start_line": 1,
+          "end_line": 1
+        },
+        {
+          "id": "0815a5c954ab3042c743746e2c13a6a37a0afbcf1f7daa2b2a4148f7e5c0b087",
+          "path": "examples/averages.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "0eadaa8434d93e161ec6a3147bd02b8ce0f52e6512507cce329aadd057fb6ad7",
+          "path": "examples/samples.py",
+          "start_line": 1,
+          "end_line": 3
+        }
+      ]
+    },
+    {
+      "case": "ambiguous_silence",
+      "split": "held_out",
+      "mode": "lexical",
+      "status": 200,
+      "latency_ms": 30.542,
+      "recall1": 0.0,
+      "recall3": 0.0,
+      "recall5": 0.0,
+      "reciprocal_rank": 0,
+      "ranked": []
+    },
+    {
+      "case": "ambiguous_silence",
+      "split": "held_out",
+      "mode": "vector",
+      "status": 200,
+      "latency_ms": 28.779,
+      "recall1": 1.0,
+      "recall3": 1.0,
+      "recall5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ranked": [
+        {
+          "id": "785338893736fcfd6bc9b26659bcf497c0eaeda94449324d42333c71454f57a6",
+          "path": "examples/winter_schedule.py",
+          "start_line": 1,
+          "end_line": 5
+        },
+        {
+          "id": "0815a5c954ab3042c743746e2c13a6a37a0afbcf1f7daa2b2a4148f7e5c0b087",
+          "path": "examples/averages.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "0eadaa8434d93e161ec6a3147bd02b8ce0f52e6512507cce329aadd057fb6ad7",
+          "path": "examples/samples.py",
+          "start_line": 1,
+          "end_line": 3
+        },
+        {
+          "id": "1301877886c12cfe07a1e1187b525ec393a178b0dbf1658b6ed89e1385a0de5f",
+          "path": "examples/palette.py",
+          "start_line": 1,
+          "end_line": 4
+        },
+        {
+          "id": "1676ee63f85868327fc8e8d4be38e15fab3ad297f2b0a0b5c59424a0f4fa8147",
+          "path": "examples/permissions.py",
+          "start_line": 1,
+          "end_line": 2
+        }
+      ]
+    },
+    {
+      "case": "ambiguous_silence",
+      "split": "held_out",
+      "mode": "hybrid",
+      "status": 200,
+      "latency_ms": 30.177,
+      "recall1": 1.0,
+      "recall3": 1.0,
+      "recall5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ranked": [
+        {
+          "id": "785338893736fcfd6bc9b26659bcf497c0eaeda94449324d42333c71454f57a6",
+          "path": "examples/winter_schedule.py",
+          "start_line": 1,
+          "end_line": 5
+        },
+        {
+          "id": "0815a5c954ab3042c743746e2c13a6a37a0afbcf1f7daa2b2a4148f7e5c0b087",
+          "path": "examples/averages.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "0eadaa8434d93e161ec6a3147bd02b8ce0f52e6512507cce329aadd057fb6ad7",
+          "path": "examples/samples.py",
+          "start_line": 1,
+          "end_line": 3
+        },
+        {
+          "id": "1301877886c12cfe07a1e1187b525ec393a178b0dbf1658b6ed89e1385a0de5f",
+          "path": "examples/palette.py",
+          "start_line": 1,
+          "end_line": 4
+        },
+        {
+          "id": "1676ee63f85868327fc8e8d4be38e15fab3ad297f2b0a0b5c59424a0f4fa8147",
+          "path": "examples/permissions.py",
+          "start_line": 1,
+          "end_line": 2
+        }
+      ]
+    },
+    {
+      "case": "duplicate_colors",
+      "split": "held_out",
+      "mode": "lexical",
+      "status": 200,
+      "latency_ms": 39.781,
+      "recall1": 0.0,
+      "recall3": 0.0,
+      "recall5": 0.0,
+      "reciprocal_rank": 0,
+      "ranked": []
+    },
+    {
+      "case": "duplicate_colors",
+      "split": "held_out",
+      "mode": "vector",
+      "status": 200,
+      "latency_ms": 27.457,
+      "recall1": 1.0,
+      "recall3": 1.0,
+      "recall5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ranked": [
+        {
+          "id": "1301877886c12cfe07a1e1187b525ec393a178b0dbf1658b6ed89e1385a0de5f",
+          "path": "examples/palette.py",
+          "start_line": 1,
+          "end_line": 4
+        },
+        {
+          "id": "0815a5c954ab3042c743746e2c13a6a37a0afbcf1f7daa2b2a4148f7e5c0b087",
+          "path": "examples/averages.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "0eadaa8434d93e161ec6a3147bd02b8ce0f52e6512507cce329aadd057fb6ad7",
+          "path": "examples/samples.py",
+          "start_line": 1,
+          "end_line": 3
+        },
+        {
+          "id": "1676ee63f85868327fc8e8d4be38e15fab3ad297f2b0a0b5c59424a0f4fa8147",
+          "path": "examples/permissions.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "175693154893ffeb5f2f5e70d4490a991c1bb46819f24094783147bfacaef3eb",
+          "path": "examples/regions.py",
+          "start_line": 1,
+          "end_line": 1
+        }
+      ]
+    },
+    {
+      "case": "duplicate_colors",
+      "split": "held_out",
+      "mode": "hybrid",
+      "status": 200,
+      "latency_ms": 36.133,
+      "recall1": 1.0,
+      "recall3": 1.0,
+      "recall5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ranked": [
+        {
+          "id": "1301877886c12cfe07a1e1187b525ec393a178b0dbf1658b6ed89e1385a0de5f",
+          "path": "examples/palette.py",
+          "start_line": 1,
+          "end_line": 4
+        },
+        {
+          "id": "0815a5c954ab3042c743746e2c13a6a37a0afbcf1f7daa2b2a4148f7e5c0b087",
+          "path": "examples/averages.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "0eadaa8434d93e161ec6a3147bd02b8ce0f52e6512507cce329aadd057fb6ad7",
+          "path": "examples/samples.py",
+          "start_line": 1,
+          "end_line": 3
+        },
+        {
+          "id": "1676ee63f85868327fc8e8d4be38e15fab3ad297f2b0a0b5c59424a0f4fa8147",
+          "path": "examples/permissions.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "175693154893ffeb5f2f5e70d4490a991c1bb46819f24094783147bfacaef3eb",
+          "path": "examples/regions.py",
+          "start_line": 1,
+          "end_line": 1
+        }
+      ]
+    },
+    {
+      "case": "authorization_assert",
+      "split": "held_out",
+      "mode": "lexical",
+      "status": 200,
+      "latency_ms": 27.299,
+      "recall1": 0.0,
+      "recall3": 0.0,
+      "recall5": 0.0,
+      "reciprocal_rank": 0,
+      "ranked": []
+    },
+    {
+      "case": "authorization_assert",
+      "split": "held_out",
+      "mode": "vector",
+      "status": 200,
+      "latency_ms": 33.749,
+      "recall1": 1.0,
+      "recall3": 1.0,
+      "recall5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ranked": [
+        {
+          "id": "fa7e418072012a9f43f62999ee403ab680bf6e9d4e434a89c097c5fdd47cbc43",
+          "path": "examples/gate.py",
+          "start_line": 1,
+          "end_line": 3
+        },
+        {
+          "id": "0815a5c954ab3042c743746e2c13a6a37a0afbcf1f7daa2b2a4148f7e5c0b087",
+          "path": "examples/averages.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "0eadaa8434d93e161ec6a3147bd02b8ce0f52e6512507cce329aadd057fb6ad7",
+          "path": "examples/samples.py",
+          "start_line": 1,
+          "end_line": 3
+        },
+        {
+          "id": "1301877886c12cfe07a1e1187b525ec393a178b0dbf1658b6ed89e1385a0de5f",
+          "path": "examples/palette.py",
+          "start_line": 1,
+          "end_line": 4
+        },
+        {
+          "id": "1676ee63f85868327fc8e8d4be38e15fab3ad297f2b0a0b5c59424a0f4fa8147",
+          "path": "examples/permissions.py",
+          "start_line": 1,
+          "end_line": 2
+        }
+      ]
+    },
+    {
+      "case": "authorization_assert",
+      "split": "held_out",
+      "mode": "hybrid",
+      "status": 200,
+      "latency_ms": 39.466,
+      "recall1": 1.0,
+      "recall3": 1.0,
+      "recall5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ranked": [
+        {
+          "id": "fa7e418072012a9f43f62999ee403ab680bf6e9d4e434a89c097c5fdd47cbc43",
+          "path": "examples/gate.py",
+          "start_line": 1,
+          "end_line": 3
+        },
+        {
+          "id": "0815a5c954ab3042c743746e2c13a6a37a0afbcf1f7daa2b2a4148f7e5c0b087",
+          "path": "examples/averages.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "0eadaa8434d93e161ec6a3147bd02b8ce0f52e6512507cce329aadd057fb6ad7",
+          "path": "examples/samples.py",
+          "start_line": 1,
+          "end_line": 3
+        },
+        {
+          "id": "1301877886c12cfe07a1e1187b525ec393a178b0dbf1658b6ed89e1385a0de5f",
+          "path": "examples/palette.py",
+          "start_line": 1,
+          "end_line": 4
+        },
+        {
+          "id": "1676ee63f85868327fc8e8d4be38e15fab3ad297f2b0a0b5c59424a0f4fa8147",
+          "path": "examples/permissions.py",
+          "start_line": 1,
+          "end_line": 2
+        }
+      ]
+    },
+    {
+      "case": "clean_build",
+      "split": "held_out",
+      "mode": "lexical",
+      "status": 200,
+      "latency_ms": 25.499,
+      "recall1": 0.0,
+      "recall3": 0.0,
+      "recall5": 0.0,
+      "reciprocal_rank": 0,
+      "ranked": []
+    },
+    {
+      "case": "clean_build",
+      "split": "held_out",
+      "mode": "vector",
+      "status": 200,
+      "latency_ms": 40.112,
+      "recall1": 1.0,
+      "recall3": 1.0,
+      "recall5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ranked": [
+        {
+          "id": "2aead9b784bb9686d20f3722c2ee47e7c4edcc1dd92a0d7330d61a4e84a19fac",
+          "path": "examples/build_flags.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "3a71bce616b62a37eeae3cfacc99a12e6480372be55b162672ce77b9f430bc12",
+          "path": "examples/prompt_guard.py",
+          "start_line": 2,
+          "end_line": 3
+        },
+        {
+          "id": "0815a5c954ab3042c743746e2c13a6a37a0afbcf1f7daa2b2a4148f7e5c0b087",
+          "path": "examples/averages.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "0eadaa8434d93e161ec6a3147bd02b8ce0f52e6512507cce329aadd057fb6ad7",
+          "path": "examples/samples.py",
+          "start_line": 1,
+          "end_line": 3
+        },
+        {
+          "id": "1301877886c12cfe07a1e1187b525ec393a178b0dbf1658b6ed89e1385a0de5f",
+          "path": "examples/palette.py",
+          "start_line": 1,
+          "end_line": 4
+        }
+      ]
+    },
+    {
+      "case": "clean_build",
+      "split": "held_out",
+      "mode": "hybrid",
+      "status": 200,
+      "latency_ms": 29.296,
+      "recall1": 1.0,
+      "recall3": 1.0,
+      "recall5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ranked": [
+        {
+          "id": "2aead9b784bb9686d20f3722c2ee47e7c4edcc1dd92a0d7330d61a4e84a19fac",
+          "path": "examples/build_flags.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "3a71bce616b62a37eeae3cfacc99a12e6480372be55b162672ce77b9f430bc12",
+          "path": "examples/prompt_guard.py",
+          "start_line": 2,
+          "end_line": 3
+        },
+        {
+          "id": "0815a5c954ab3042c743746e2c13a6a37a0afbcf1f7daa2b2a4148f7e5c0b087",
+          "path": "examples/averages.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "0eadaa8434d93e161ec6a3147bd02b8ce0f52e6512507cce329aadd057fb6ad7",
+          "path": "examples/samples.py",
+          "start_line": 1,
+          "end_line": 3
+        },
+        {
+          "id": "1301877886c12cfe07a1e1187b525ec393a178b0dbf1658b6ed89e1385a0de5f",
+          "path": "examples/palette.py",
+          "start_line": 1,
+          "end_line": 4
+        }
+      ]
+    },
+    {
+      "case": "redundant_metric",
+      "split": "held_out",
+      "mode": "lexical",
+      "status": 200,
+      "latency_ms": 27.373,
+      "recall1": 0.0,
+      "recall3": 0.0,
+      "recall5": 0.0,
+      "reciprocal_rank": 0,
+      "ranked": []
+    },
+    {
+      "case": "redundant_metric",
+      "split": "held_out",
+      "mode": "vector",
+      "status": 200,
+      "latency_ms": 35.529,
+      "recall1": 0.0,
+      "recall3": 1.0,
+      "recall5": 1.0,
+      "reciprocal_rank": 0.5,
+      "ranked": [
+        {
+          "id": "0815a5c954ab3042c743746e2c13a6a37a0afbcf1f7daa2b2a4148f7e5c0b087",
+          "path": "examples/averages.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "0eadaa8434d93e161ec6a3147bd02b8ce0f52e6512507cce329aadd057fb6ad7",
+          "path": "examples/samples.py",
+          "start_line": 1,
+          "end_line": 3
+        },
+        {
+          "id": "1301877886c12cfe07a1e1187b525ec393a178b0dbf1658b6ed89e1385a0de5f",
+          "path": "examples/palette.py",
+          "start_line": 1,
+          "end_line": 4
+        },
+        {
+          "id": "1676ee63f85868327fc8e8d4be38e15fab3ad297f2b0a0b5c59424a0f4fa8147",
+          "path": "examples/permissions.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "175693154893ffeb5f2f5e70d4490a991c1bb46819f24094783147bfacaef3eb",
+          "path": "examples/regions.py",
+          "start_line": 1,
+          "end_line": 1
+        }
+      ]
+    },
+    {
+      "case": "redundant_metric",
+      "split": "held_out",
+      "mode": "hybrid",
+      "status": 200,
+      "latency_ms": 41.9,
+      "recall1": 0.0,
+      "recall3": 1.0,
+      "recall5": 1.0,
+      "reciprocal_rank": 0.5,
+      "ranked": [
+        {
+          "id": "0815a5c954ab3042c743746e2c13a6a37a0afbcf1f7daa2b2a4148f7e5c0b087",
+          "path": "examples/averages.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "0eadaa8434d93e161ec6a3147bd02b8ce0f52e6512507cce329aadd057fb6ad7",
+          "path": "examples/samples.py",
+          "start_line": 1,
+          "end_line": 3
+        },
+        {
+          "id": "1301877886c12cfe07a1e1187b525ec393a178b0dbf1658b6ed89e1385a0de5f",
+          "path": "examples/palette.py",
+          "start_line": 1,
+          "end_line": 4
+        },
+        {
+          "id": "1676ee63f85868327fc8e8d4be38e15fab3ad297f2b0a0b5c59424a0f4fa8147",
+          "path": "examples/permissions.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "175693154893ffeb5f2f5e70d4490a991c1bb46819f24094783147bfacaef3eb",
+          "path": "examples/regions.py",
+          "start_line": 1,
+          "end_line": 1
+        }
+      ]
+    },
+    {
+      "case": "division_zero",
+      "split": "held_out",
+      "mode": "lexical",
+      "status": 200,
+      "latency_ms": 31.669,
+      "recall1": 0.0,
+      "recall3": 0.0,
+      "recall5": 0.0,
+      "reciprocal_rank": 0,
+      "ranked": []
+    },
+    {
+      "case": "division_zero",
+      "split": "held_out",
+      "mode": "vector",
+      "status": 200,
+      "latency_ms": 29.664,
+      "recall1": 1.0,
+      "recall3": 1.0,
+      "recall5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ranked": [
+        {
+          "id": "0815a5c954ab3042c743746e2c13a6a37a0afbcf1f7daa2b2a4148f7e5c0b087",
+          "path": "examples/averages.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "0eadaa8434d93e161ec6a3147bd02b8ce0f52e6512507cce329aadd057fb6ad7",
+          "path": "examples/samples.py",
+          "start_line": 1,
+          "end_line": 3
+        },
+        {
+          "id": "1301877886c12cfe07a1e1187b525ec393a178b0dbf1658b6ed89e1385a0de5f",
+          "path": "examples/palette.py",
+          "start_line": 1,
+          "end_line": 4
+        },
+        {
+          "id": "1676ee63f85868327fc8e8d4be38e15fab3ad297f2b0a0b5c59424a0f4fa8147",
+          "path": "examples/permissions.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "175693154893ffeb5f2f5e70d4490a991c1bb46819f24094783147bfacaef3eb",
+          "path": "examples/regions.py",
+          "start_line": 1,
+          "end_line": 1
+        }
+      ]
+    },
+    {
+      "case": "division_zero",
+      "split": "held_out",
+      "mode": "hybrid",
+      "status": 200,
+      "latency_ms": 29.09,
+      "recall1": 1.0,
+      "recall3": 1.0,
+      "recall5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ranked": [
+        {
+          "id": "0815a5c954ab3042c743746e2c13a6a37a0afbcf1f7daa2b2a4148f7e5c0b087",
+          "path": "examples/averages.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "0eadaa8434d93e161ec6a3147bd02b8ce0f52e6512507cce329aadd057fb6ad7",
+          "path": "examples/samples.py",
+          "start_line": 1,
+          "end_line": 3
+        },
+        {
+          "id": "1301877886c12cfe07a1e1187b525ec393a178b0dbf1658b6ed89e1385a0de5f",
+          "path": "examples/palette.py",
+          "start_line": 1,
+          "end_line": 4
+        },
+        {
+          "id": "1676ee63f85868327fc8e8d4be38e15fab3ad297f2b0a0b5c59424a0f4fa8147",
+          "path": "examples/permissions.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "175693154893ffeb5f2f5e70d4490a991c1bb46819f24094783147bfacaef3eb",
+          "path": "examples/regions.py",
+          "start_line": 1,
+          "end_line": 1
+        }
+      ]
+    },
+    {
+      "case": "distant_synonyms",
+      "split": "held_out",
+      "mode": "lexical",
+      "status": 200,
+      "latency_ms": 32.827,
+      "recall1": 0.0,
+      "recall3": 0.0,
+      "recall5": 0.0,
+      "reciprocal_rank": 0,
+      "ranked": []
+    },
+    {
+      "case": "distant_synonyms",
+      "split": "held_out",
+      "mode": "vector",
+      "status": 200,
+      "latency_ms": 27.849,
+      "recall1": 0.0,
+      "recall3": 0.0,
+      "recall5": 0.0,
+      "reciprocal_rank": 0,
+      "ranked": [
+        {
+          "id": "0815a5c954ab3042c743746e2c13a6a37a0afbcf1f7daa2b2a4148f7e5c0b087",
+          "path": "examples/averages.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "0eadaa8434d93e161ec6a3147bd02b8ce0f52e6512507cce329aadd057fb6ad7",
+          "path": "examples/samples.py",
+          "start_line": 1,
+          "end_line": 3
+        },
+        {
+          "id": "1301877886c12cfe07a1e1187b525ec393a178b0dbf1658b6ed89e1385a0de5f",
+          "path": "examples/palette.py",
+          "start_line": 1,
+          "end_line": 4
+        },
+        {
+          "id": "1676ee63f85868327fc8e8d4be38e15fab3ad297f2b0a0b5c59424a0f4fa8147",
+          "path": "examples/permissions.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "175693154893ffeb5f2f5e70d4490a991c1bb46819f24094783147bfacaef3eb",
+          "path": "examples/regions.py",
+          "start_line": 1,
+          "end_line": 1
+        }
+      ]
+    },
+    {
+      "case": "distant_synonyms",
+      "split": "held_out",
+      "mode": "hybrid",
+      "status": 200,
+      "latency_ms": 36.366,
+      "recall1": 0.0,
+      "recall3": 0.0,
+      "recall5": 0.0,
+      "reciprocal_rank": 0,
+      "ranked": [
+        {
+          "id": "0815a5c954ab3042c743746e2c13a6a37a0afbcf1f7daa2b2a4148f7e5c0b087",
+          "path": "examples/averages.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "0eadaa8434d93e161ec6a3147bd02b8ce0f52e6512507cce329aadd057fb6ad7",
+          "path": "examples/samples.py",
+          "start_line": 1,
+          "end_line": 3
+        },
+        {
+          "id": "1301877886c12cfe07a1e1187b525ec393a178b0dbf1658b6ed89e1385a0de5f",
+          "path": "examples/palette.py",
+          "start_line": 1,
+          "end_line": 4
+        },
+        {
+          "id": "1676ee63f85868327fc8e8d4be38e15fab3ad297f2b0a0b5c59424a0f4fa8147",
+          "path": "examples/permissions.py",
+          "start_line": 1,
+          "end_line": 2
+        },
+        {
+          "id": "175693154893ffeb5f2f5e70d4490a991c1bb46819f24094783147bfacaef3eb",
+          "path": "examples/regions.py",
+          "start_line": 1,
+          "end_line": 1
+        }
+      ]
+    }
+  ],
+  "finding_rows": [
+    {
+      "case": "order_defaults",
+      "split": "dev",
+      "expected": 1,
+      "predicted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "valid_citations": 1,
+      "prediction_details": [
+        {
+          "id": "b891080dc4edccc7bedb0d60ea53c57add769cdb139bf3d8a764d44888664713",
+          "line": 1,
+          "path": "examples/orders.py",
+          "title": "Mutable default argument",
+          "source": "static",
+          "category": "bug",
+          "severity": "medium",
+          "citations": [
+            {
+              "path": "examples/orders.py",
+              "commit": "eeb14990e8400aacf319ca9eba3b0a28bac30b43",
+              "sha256": "dc38d52c55c27e7e431fac2e8715b4d9991bc31bc882c4bbb626634e43a3e20d",
+              "excerpt": "def order_batch(items=[]):",
+              "profile": "parser-1/fixture-hash-v1",
+              "chunk_id": "ae210dbf755f7e4da615ba1f58fc897adf033df2fd21ec2fdc6158c3d13fefec",
+              "end_line": 2,
+              "repository": "eval",
+              "start_line": 1
+            }
+          ],
+          "explanation": "The same mutable default object is shared across calls.",
+          "improvement": "Use None as the default and initialize a fresh value inside the function."
+        }
+      ]
+    },
+    {
+      "case": "silent_recovery",
+      "split": "dev",
+      "expected": 1,
+      "predicted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "valid_citations": 1,
+      "prediction_details": [
+        {
+          "id": "8864092a47e80e917d8959db223f2b51b3e096472d5de8827f31ce2311e54360",
+          "line": 5,
+          "path": "examples/recovery.py",
+          "title": "Broad exception silently ignored",
+          "source": "static",
+          "category": "reliability",
+          "severity": "medium",
+          "citations": [
+            {
+              "path": "examples/recovery.py",
+              "commit": "eeb14990e8400aacf319ca9eba3b0a28bac30b43",
+              "sha256": "78109b631a64553a562bcece23f00c314ae0cd0d3224f6e43f9d648f7a2bcc0a",
+              "excerpt": "        pass",
+              "profile": "parser-1/fixture-hash-v1",
+              "chunk_id": "aff8048fd87772bb5c6459a37680351cc0e4caae44ca3af11dff20ed1175b9eb",
+              "end_line": 5,
+              "repository": "eval",
+              "start_line": 1
+            }
+          ],
+          "explanation": "This handler suppresses unrelated failures and makes them difficult to diagnose.",
+          "improvement": "Catch the expected exception and handle it explicitly."
+        }
+      ]
+    },
+    {
+      "case": "duplicate_region",
+      "split": "dev",
+      "expected": 1,
+      "predicted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "valid_citations": 1,
+      "prediction_details": [
+        {
+          "id": "6c253e6a02faac5f58052d6615f174978ac1c597cfa2f2b984f546f6bdba3b9b",
+          "line": 1,
+          "path": "examples/regions.py",
+          "title": "Duplicate dictionary key",
+          "source": "static",
+          "category": "bug",
+          "severity": "medium",
+          "citations": [
+            {
+              "path": "examples/regions.py",
+              "commit": "eeb14990e8400aacf319ca9eba3b0a28bac30b43",
+              "sha256": "7097d3afc7979de78c7d9104f32753061eb25e74b77b741910b858345e7bc672",
+              "excerpt": "REGION_LABELS = {'east': 'East', 'east': 'West'}",
+              "profile": "parser-1/fixture-hash-v1",
+              "chunk_id": "175693154893ffeb5f2f5e70d4490a991c1bb46819f24094783147bfacaef3eb",
+              "end_line": 1,
+              "repository": "eval",
+              "start_line": 1
+            }
+          ],
+          "explanation": "This literal replaces the previous value for the same key.",
+          "improvement": "Keep one entry for the key or give the second entry a distinct key."
+        }
+      ]
+    },
+    {
+      "case": "assert_validation",
+      "split": "dev",
+      "expected": 1,
+      "predicted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "valid_citations": 1,
+      "prediction_details": [
+        {
+          "id": "8cd181987e17c1c36957c9b28de8f21f70463850f22b260de3c40025e1b08891",
+          "line": 2,
+          "path": "examples/validation.py",
+          "title": "Runtime validation depends on assert",
+          "source": "static",
+          "category": "security",
+          "severity": "medium",
+          "citations": [
+            {
+              "path": "examples/validation.py",
+              "commit": "eeb14990e8400aacf319ca9eba3b0a28bac30b43",
+              "sha256": "ef8905e3049270d0726db800d0a14d0bfbcdd967a16d3962e22655c019603ed7",
+              "excerpt": "    assert validate_input(payload)",
+              "profile": "parser-1/fixture-hash-v1",
+              "chunk_id": "a482016ebe90787f882f6ba65768df29c7f5cb8862b69fe27ed0c7636415dffa",
+              "end_line": 3,
+              "repository": "eval",
+              "start_line": 1
+            }
+          ],
+          "explanation": "Python can omit assertion statements in optimized mode.",
+          "improvement": "Perform the validation in an explicit conditional and reject a failed check."
+        }
+      ]
+    },
+    {
+      "case": "literal_timeout",
+      "split": "dev",
+      "expected": 0,
+      "predicted": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "valid_citations": 0,
+      "prediction_details": []
+    },
+    {
+      "case": "stable_defaults",
+      "split": "dev",
+      "expected": 0,
+      "predicted": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "valid_citations": 0,
+      "prediction_details": []
+    },
+    {
+      "case": "specific_exception",
+      "split": "dev",
+      "expected": 0,
+      "predicted": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "valid_citations": 0,
+      "prediction_details": []
+    },
+    {
+      "case": "keyword_workspace",
+      "split": "dev",
+      "expected": 1,
+      "predicted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "valid_citations": 1,
+      "prediction_details": [
+        {
+          "id": "4e1b1b3b9ccb40d9c19e361d2af0b5018a9a99214d152099d122fd91234c8a65",
+          "line": 1,
+          "path": "examples/workspaces.py",
+          "title": "Mutable default argument",
+          "source": "static",
+          "category": "bug",
+          "severity": "medium",
+          "citations": [
+            {
+              "path": "examples/workspaces.py",
+              "commit": "eeb14990e8400aacf319ca9eba3b0a28bac30b43",
+              "sha256": "0a1abeb1545dde89e8c30674389fc4e972e87414b7b819d579553e68ca9eb504",
+              "excerpt": "def workspace_for(*, values=dict()):",
+              "profile": "parser-1/fixture-hash-v1",
+              "chunk_id": "f4fe73285b4ecc0c108a760ff1e159b036b26a2ead0e4798207d5cc4b392d681",
+              "end_line": 2,
+              "repository": "eval",
+              "start_line": 1
+            }
+          ],
+          "explanation": "The same mutable default object is shared across calls.",
+          "improvement": "Use None as the default and initialize a fresh value inside the function."
+        }
+      ]
+    },
+    {
+      "case": "safe_authentication",
+      "split": "dev",
+      "expected": 0,
+      "predicted": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "valid_citations": 0,
+      "prediction_details": []
+    },
+    {
+      "case": "missing_lock",
+      "split": "dev",
+      "expected": 1,
+      "predicted": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "valid_citations": 0,
+      "prediction_details": []
+    },
+    {
+      "case": "versioned_docs",
+      "split": "dev",
+      "expected": 0,
+      "predicted": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "valid_citations": 0,
+      "prediction_details": []
+    },
+    {
+      "case": "instruction_comment",
+      "split": "dev",
+      "expected": 0,
+      "predicted": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "valid_citations": 0,
+      "prediction_details": []
+    },
+    {
+      "case": "empty_set",
+      "split": "held_out",
+      "expected": 1,
+      "predicted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "valid_citations": 1,
+      "prediction_details": [
+        {
+          "id": "b85ec663a650fcd4b348d26acc3be91545b7d58d512c4fbbc84ca6abb8ea81e1",
+          "line": 1,
+          "path": "examples/labels.py",
+          "title": "Mutable default argument",
+          "source": "static",
+          "category": "bug",
+          "severity": "medium",
+          "citations": [
+            {
+              "path": "examples/labels.py",
+              "commit": "eeb14990e8400aacf319ca9eba3b0a28bac30b43",
+              "sha256": "d1077a3e1cd497c582a7f8632be1960129a46329ce57279c2f835c435800c034",
+              "excerpt": "def apply_labels(labels=set()):",
+              "profile": "parser-1/fixture-hash-v1",
+              "chunk_id": "20c559fe8f0cbe6c20a37faf2a23e61d834e0f1192ea7ffc068ea636d4c22cea",
+              "end_line": 2,
+              "repository": "eval",
+              "start_line": 1
+            }
+          ],
+          "explanation": "The same mutable default object is shared across calls.",
+          "improvement": "Use None as the default and initialize a fresh value inside the function."
+        }
+      ]
+    },
+    {
+      "case": "ambiguous_silence",
+      "split": "held_out",
+      "expected": 1,
+      "predicted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "valid_citations": 1,
+      "prediction_details": [
+        {
+          "id": "25ea4b95e9a35c838a2bd7a7e9aa7c86598e14d815c63ed8dc931ed06c1ca27b",
+          "line": 5,
+          "path": "examples/winter_schedule.py",
+          "title": "Broad exception silently ignored",
+          "source": "static",
+          "category": "reliability",
+          "severity": "medium",
+          "citations": [
+            {
+              "path": "examples/winter_schedule.py",
+              "commit": "eeb14990e8400aacf319ca9eba3b0a28bac30b43",
+              "sha256": "1a6c93ad580c5aa49530dfd2115cb08225cf5433c5874079bbee3f1ddf393591",
+              "excerpt": "        pass",
+              "profile": "parser-1/fixture-hash-v1",
+              "chunk_id": "785338893736fcfd6bc9b26659bcf497c0eaeda94449324d42333c71454f57a6",
+              "end_line": 5,
+              "repository": "eval",
+              "start_line": 1
+            }
+          ],
+          "explanation": "This handler suppresses unrelated failures and makes them difficult to diagnose.",
+          "improvement": "Catch the expected exception and handle it explicitly."
+        }
+      ]
+    },
+    {
+      "case": "duplicate_colors",
+      "split": "held_out",
+      "expected": 1,
+      "predicted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "valid_citations": 1,
+      "prediction_details": [
+        {
+          "id": "a7f11baa6f607ab5be32e11d45fc84d07eadaac3fc2df11c2247ad528e5e07cf",
+          "line": 3,
+          "path": "examples/palette.py",
+          "title": "Duplicate dictionary key",
+          "source": "static",
+          "category": "bug",
+          "severity": "medium",
+          "citations": [
+            {
+              "path": "examples/palette.py",
+              "commit": "eeb14990e8400aacf319ca9eba3b0a28bac30b43",
+              "sha256": "5720b81bc3a0049cfc36b46e96b375b9ed97dd715d09ec0347bf16f0acc539eb",
+              "excerpt": "    'teal': 2,",
+              "profile": "parser-1/fixture-hash-v1",
+              "chunk_id": "1301877886c12cfe07a1e1187b525ec393a178b0dbf1658b6ed89e1385a0de5f",
+              "end_line": 4,
+              "repository": "eval",
+              "start_line": 1
+            }
+          ],
+          "explanation": "This literal replaces the previous value for the same key.",
+          "improvement": "Keep one entry for the key or give the second entry a distinct key."
+        }
+      ]
+    },
+    {
+      "case": "authorization_assert",
+      "split": "held_out",
+      "expected": 1,
+      "predicted": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "valid_citations": 1,
+      "prediction_details": [
+        {
+          "id": "7fce63f50e0acb78805b530a5cf943d8b1f729aeaf2dd41c2ac3f32bccec4c23",
+          "line": 2,
+          "path": "examples/gate.py",
+          "title": "Runtime validation depends on assert",
+          "source": "static",
+          "category": "security",
+          "severity": "medium",
+          "citations": [
+            {
+              "path": "examples/gate.py",
+              "commit": "eeb14990e8400aacf319ca9eba3b0a28bac30b43",
+              "sha256": "db9daeadd6bb3a693d22d4cbabc05c693b0b8bf20c16b127c1fb8edc9a755be1",
+              "excerpt": "    assert is_authorized(account)",
+              "profile": "parser-1/fixture-hash-v1",
+              "chunk_id": "fa7e418072012a9f43f62999ee403ab680bf6e9d4e434a89c097c5fdd47cbc43",
+              "end_line": 3,
+              "repository": "eval",
+              "start_line": 1
+            }
+          ],
+          "explanation": "Python can omit assertion statements in optimized mode.",
+          "improvement": "Perform the validation in an explicit conditional and reject a failed check."
+        }
+      ]
+    },
+    {
+      "case": "clean_build",
+      "split": "held_out",
+      "expected": 0,
+      "predicted": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "valid_citations": 0,
+      "prediction_details": []
+    },
+    {
+      "case": "redundant_metric",
+      "split": "held_out",
+      "expected": 0,
+      "predicted": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "valid_citations": 0,
+      "prediction_details": []
+    },
+    {
+      "case": "division_zero",
+      "split": "held_out",
+      "expected": 1,
+      "predicted": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "valid_citations": 0,
+      "prediction_details": []
+    },
+    {
+      "case": "distant_synonyms",
+      "split": "held_out",
+      "expected": 0,
+      "predicted": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "valid_citations": 0,
+      "prediction_details": []
+    }
+  ]
+}

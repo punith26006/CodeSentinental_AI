@@ -1,0 +1,44 @@
+name: Deploy approved image to existing host
+
+on:
+  workflow_dispatch:
+    inputs:
+      image:
+        description: Previously built and reviewed image by digest
+        required: true
+      evidence:
+        description: Approved cost and authorization evidence identifier
+        required: true
+
+permissions: {}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    environment: codesentinel-production
+    env:
+      RELEASE_IMAGE: ${{ inputs.image }}
+      RELEASE_EVIDENCE: ${{ inputs.evidence }}
+      RELEASE_HOST: ${{ vars.CODESENTINEL_SSH_HOST }}
+      RELEASE_USER: ${{ vars.CODESENTINEL_SSH_USER }}
+      RELEASE_HOST_KEY: ${{ secrets.CODESENTINEL_SSH_KNOWN_HOSTS }}
+      RELEASE_CERTIFICATE: ${{ secrets.CODESENTINEL_SSH_CERTIFICATE }}
+      RELEASE_KEY: ${{ secrets.CODESENTINEL_SSH_EPHEMERAL_KEY }}
+    steps:
+      - name: Run the existing host release command
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ $RELEASE_IMAGE =~ ^[a-z0-9./_-]+@sha256:[0-9a-f]{64}$ ]]
+          [[ $RELEASE_EVIDENCE =~ ^[a-zA-Z0-9._-]{8,120}$ ]]
+          [[ $RELEASE_HOST =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]+$ ]]
+          [[ $RELEASE_USER =~ ^[a-z_][a-z_0-9-]+$ ]]
+          umask 077
+          release_dir=$(mktemp -d)
+          trap 'rm -f "$release_dir/key" "$release_dir/key-cert.pub" "$release_dir/known_hosts"; rmdir "$release_dir"' EXIT
+          printf '%s\n' "$RELEASE_KEY" > "$release_dir/key"
+          printf '%s\n' "$RELEASE_CERTIFICATE" > "$release_dir/key-cert.pub"
+          printf '%s\n' "$RELEASE_HOST_KEY" > "$release_dir/known_hosts"
+          ssh -i "$release_dir/key" -o BatchMode=yes -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$release_dir/known_hosts" \
+            -- "$RELEASE_USER@$RELEASE_HOST" /usr/local/bin/deploy-codesentinel "$RELEASE_IMAGE" "$RELEASE_EVIDENCE"

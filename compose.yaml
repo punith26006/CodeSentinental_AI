@@ -1,0 +1,89 @@
+name: codesentinel-ai
+
+x-service: &service
+  image: codesentinel-ai:local
+  build: .
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: ["ALL"]
+  read_only: true
+  tmpfs: ["/tmp:size=64m,mode=1777"]
+  mem_limit: 512m
+  pids_limit: 100
+  logging:
+    driver: json-file
+    options: {max-size: "5m", max-file: "3"}
+
+x-runtime: &runtime
+  DATABASE_URL: postgresql://sentinel_api:${APP_DB_PASSWORD:?run the local bootstrap first}@db:5432/codesentinel
+  CODESENTINEL_CONFIG: /config/runtime.json
+  GITHUB_WEBHOOK_SECRET: ${GITHUB_WEBHOOK_SECRET:?run the local bootstrap first}
+  EMBEDDING_MODE: fixture
+  ENABLE_LIVE_LLM: "false"
+  GITHUB_POST_ENABLED: "false"
+
+services:
+  db:
+    image: pgvector/pgvector:0.8.1-pg17-bookworm@sha256:3e8b3adfd27b5707128f60956f62a793c3c9326ea8cfaf0eab7adccb5d700b21
+    environment:
+      POSTGRES_DB: codesentinel
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run the local bootstrap first}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?run the local bootstrap first}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d codesentinel"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+    volumes:
+      - postgres:/var/lib/postgresql/data
+      - ./infra/db-init:/docker-entrypoint-initdb.d:ro
+    networks: [data]
+    mem_limit: 768m
+    pids_limit: 160
+    logging: {driver: json-file, options: {max-size: "5m", max-file: "3"}}
+
+  migrate:
+    <<: *service
+    command: ["python", "-m", "alembic", "upgrade", "head"]
+    environment:
+      DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD:?run the local bootstrap first}@db:5432/codesentinel
+    networks: [data]
+    depends_on:
+      db: {condition: service_healthy}
+
+  api:
+    <<: *service
+    environment: *runtime
+    ports:
+      - "127.0.0.1:${CODESENTINEL_HTTP_PORT:-18765}:8000"
+    volumes:
+      - ./.local/runtime.json:/config/runtime.json:ro
+    networks: [data, host]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health/ready', timeout=3).read()"]
+      interval: 5s
+      timeout: 4s
+      retries: 15
+
+  worker:
+    <<: *service
+    command: ["python", "-m", "app.worker"]
+    stop_grace_period: 120s
+    environment:
+      <<: *runtime
+      STORAGE_ROOT: /artifacts
+    volumes:
+      - ./.local/runtime.json:/config/runtime.json:ro
+      - ./.local/fixture:/fixture:ro
+      - artifacts:/artifacts
+    networks: [data]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+
+networks:
+  data: {internal: true}
+  host: {}
+volumes:
+  postgres: {}
+  artifacts: {}
